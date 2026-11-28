@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--travertine-canvas);
+    color: var(--espresso-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--travertine-canvas);
+    color: var(--espresso-ink);
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold-antique);
+    outline-offset: 3px;
+  }
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-ceremonial {
+  font-family: var(--font-ceremonial);
+}
+
+.font-ui {
+  font-family: var(--font-sans);
+}
+
+/* 2.5D Door Stage */
+.door-perspective {
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+}
+
+/* Subtle pulsing hairline ring for M & S door seal */
+@keyframes seal-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.25;
+  }
+}
+
+.seal-ring-pulse {
+  animation: seal-pulse 3.2s ease-in-out infinite;
+}
+
+/* Subtle CSS floating gold dust motes */
+@keyframes mote-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(14px, -90px, 0);
+    opacity: 0;
+  }
+}
+
+.gold-mote {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #f3dca4 0%, rgba(214, 180, 108, 0) 70%);
+  animation-name: mote-drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Subtle scroll cue breathing */
+@keyframes scroll-line-breath {
+  0%, 100% {
+    transform: scaleY(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scaleY(0.55);
+    opacity: 0.3;
+  }
+}
+
+.scroll-cue-line {
+  transform-origin: top center;
+  animation: scroll-line-breath 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal-ring-pulse,
+  .gold-mote,
+  .scroll-cue-line {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
