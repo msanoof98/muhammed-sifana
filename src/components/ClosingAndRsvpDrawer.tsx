@@ -25,7 +25,8 @@ interface ClosingAndRsvpDrawerProps {
 }
 
 /**
- * Act IV — Ceremonial Closing & Slide-Up RSVP / Dua Drawer
+ * Scene 3 — Golden-Hour Reflecting Pool Finale & Slide-Up RSVP Drawer
+ * Full-bleed /art/reflecting_pool.webp backdrop + water golden shimmer + brushed-gold/alabaster buttons.
  */
 export function ClosingAndRsvpDrawer({ prefersReducedMotion }: ClosingAndRsvpDrawerProps) {
   const nameId = useId();
@@ -39,6 +40,7 @@ export function ClosingAndRsvpDrawer({ prefersReducedMotion }: ClosingAndRsvpDra
   const [guests, setGuests] = useState(2);
   const [message, setMessage] = useState('');
   const [submittedNotice, setSubmittedNotice] = useState(false);
+  const [waterBlessed, setWaterBlessed] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
 
   const sheetRef = useRef<HTMLDivElement>(null);
@@ -83,6 +85,7 @@ export function ClosingAndRsvpDrawer({ prefersReducedMotion }: ClosingAndRsvpDra
     setName('');
     setMessage('');
     setSubmittedNotice(true);
+    setWaterBlessed(true);
     window.setTimeout(() => setSubmittedNotice(false), 3200);
   };
 
@@ -113,19 +116,48 @@ export function ClosingAndRsvpDrawer({ prefersReducedMotion }: ClosingAndRsvpDra
 
   return (
     <footer
-      aria-label="Closing Blessing, RSVP and Share"
-      className="relative w-full border-t border-[#B89047]/30 bg-[#F5EFE6] px-6 py-20 text-center sm:px-10 sm:py-24"
+      aria-label="Golden-Hour Reflecting Pool Finale — RSVP and Share"
+      className="relative flex min-h-[92dvh] w-full flex-col items-center justify-center overflow-hidden px-6 py-24 text-center sm:px-10"
     >
-      <div className="mx-auto max-w-[540px]">
-        <p className="font-display text-[clamp(1.35rem,3.6vw,1.75rem)] italic text-[#231A15]">
+      {/* Scene 3 Full-Bleed Reflecting Pool Courtyard */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: 'url("/art/reflecting_pool.webp")' }}
+      />
+
+      {/* Soft upper sunlit readability veil */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(245,239,230,0.78) 0%, rgba(250,247,242,0.58) 46%, rgba(245,239,230,0.22) 78%, rgba(245,239,230,0.45) 100%)',
+        }}
+      />
+
+      {/* Golden Light Shimmer on the Reflecting Pool Water */}
+      <div
+        aria-hidden="true"
+        className={`water-gold-shimmer pointer-events-none absolute bottom-[14%] left-1/2 h-28 w-[78%] max-w-[460px] -translate-x-1/2 rounded-full transition-opacity duration-1000 ${
+          waterBlessed ? 'opacity-100' : 'opacity-65'
+        }`}
+      />
+
+      <div className="relative z-10 mx-auto max-w-[540px]">
+        <p className="gold-foil-heading font-ceremonial text-[0.8125rem] font-semibold tracking-[0.24em] uppercase">
+          With Gratitude
+        </p>
+
+        <p className="font-display mt-5 text-[clamp(1.45rem,4vw,1.95rem)] italic leading-snug text-[#231A15]">
           {EVENT_DATA.closingLine}
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="font-ui inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-sm bg-[#231A15] px-7 py-3 text-[0.875rem] font-medium tracking-[0.04em] text-[#FAF7F2] transition-opacity duration-200 hover:opacity-90"
+            className="btn-gold-architectural font-ui inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-sm px-7 py-3 text-[0.875rem] font-semibold tracking-[0.04em]"
           >
             RSVP &amp; Send a Dua
           </button>
@@ -134,18 +166,18 @@ export function ClosingAndRsvpDrawer({ prefersReducedMotion }: ClosingAndRsvpDra
             type="button"
             onClick={handleShare}
             aria-live="polite"
-            className="font-ui inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-sm border border-[#B89047] bg-transparent px-7 py-3 text-[0.875rem] font-medium tracking-[0.04em] text-[#231A15] transition-colors duration-200 hover:bg-[#B89047]/10"
+            className="btn-alabaster-architectural font-ui inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-sm px-7 py-3 text-[0.875rem] font-medium tracking-[0.04em]"
           >
             {shareCopied ? 'Link Copied' : 'Share Invitation'}
           </button>
         </div>
 
-        <p className="font-ceremonial mt-12 text-[0.75rem] tracking-[0.2em] text-[#635449] uppercase">
+        <p className="font-ceremonial mt-14 text-[0.75rem] tracking-[0.2em] text-[#231A15]/80 uppercase">
           {EVENT_DATA.groom} &amp; {EVENT_DATA.bride} · 25.01.2027
         </p>
       </div>
 
-      {/* Slide-Up Frosted Travertine RSVP & Dua Bottom Sheet */}
+      {/* Slide-Up Frosted Alabaster RSVP & Dua Bottom Sheet */}
       {drawerOpen && (
         <div
           role="dialog"
@@ -158,10 +190,10 @@ export function ClosingAndRsvpDrawer({ prefersReducedMotion }: ClosingAndRsvpDra
         >
           <div
             ref={sheetRef}
-            className="max-h-[88dvh] w-full max-w-[540px] overflow-y-auto border-t border-[#B89047]/45 bg-[#FAF7F2]/96 px-6 pb-10 pt-6 text-left text-[#231A15] shadow-[0_-18px_50px_rgba(35,26,21,0.18)] backdrop-blur-md sm:rounded-sm sm:border"
+            className="max-h-[88dvh] w-full max-w-[540px] overflow-y-auto border-t border-[#B89047]/55 bg-[#FAF7F2]/96 px-6 pb-10 pt-6 text-left text-[#231A15] shadow-[0_-18px_50px_rgba(35,26,21,0.18)] backdrop-blur-md sm:rounded-sm sm:border"
           >
             <div className="flex items-center justify-between border-b border-[#B89047]/25 pb-4">
-              <h2 className="font-display text-[1.65rem] font-semibold text-[#231A15]">
+              <h2 className="gold-foil-heading font-display text-[1.75rem] font-semibold">
                 RSVP &amp; Blessings
               </h2>
               <button
@@ -212,11 +244,7 @@ export function ClosingAndRsvpDrawer({ prefersReducedMotion }: ClosingAndRsvpDra
                 </div>
               </div>
 
-              <div
-                role="radiogroup"
-                aria-label="Attendance"
-                className="grid grid-cols-2 gap-2"
-              >
+              <div role="radiogroup" aria-label="Attendance" className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   role="radio"
@@ -224,8 +252,8 @@ export function ClosingAndRsvpDrawer({ prefersReducedMotion }: ClosingAndRsvpDra
                   onClick={() => setAttending('attending')}
                   className={`font-ui min-h-[44px] cursor-pointer rounded-sm border px-3 py-2 text-[0.8125rem] font-medium transition-colors ${
                     attending === 'attending'
-                      ? 'border-[#231A15] bg-[#231A15] text-[#FAF7F2]'
-                      : 'border-[#B89047]/45 text-[#635449] hover:text-[#231A15]'
+                      ? 'border-[#8A6A2E] bg-[#E8CF8E]/55 text-[#231A15]'
+                      : 'border-[#B89047]/40 text-[#635449] hover:text-[#231A15]'
                   }`}
                 >
                   Joyfully Attending
@@ -237,8 +265,8 @@ export function ClosingAndRsvpDrawer({ prefersReducedMotion }: ClosingAndRsvpDra
                   onClick={() => setAttending('blessings')}
                   className={`font-ui min-h-[44px] cursor-pointer rounded-sm border px-3 py-2 text-[0.8125rem] font-medium transition-colors ${
                     attending === 'blessings'
-                      ? 'border-[#231A15] bg-[#231A15] text-[#FAF7F2]'
-                      : 'border-[#B89047]/45 text-[#635449] hover:text-[#231A15]'
+                      ? 'border-[#8A6A2E] bg-[#E8CF8E]/55 text-[#231A15]'
+                      : 'border-[#B89047]/40 text-[#635449] hover:text-[#231A15]'
                   }`}
                 >
                   Sending Duas from Afar
@@ -262,13 +290,13 @@ export function ClosingAndRsvpDrawer({ prefersReducedMotion }: ClosingAndRsvpDra
 
               <button
                 type="submit"
-                className="font-ui min-h-[46px] w-full cursor-pointer rounded-sm bg-[#231A15] px-6 py-3 text-[0.875rem] font-medium tracking-[0.04em] text-[#FAF7F2] transition-opacity hover:opacity-90"
+                className="btn-gold-architectural font-ui min-h-[46px] w-full cursor-pointer rounded-sm px-6 py-3 text-[0.875rem] font-semibold tracking-[0.04em]"
               >
                 Confirm &amp; Send Dua
               </button>
 
               {submittedNotice && (
-                <p role="status" className="font-ui text-center text-[0.8125rem] font-medium text-[#B89047]">
+                <p role="status" className="font-ui text-center text-[0.8125rem] font-medium text-[#8A6A2E]">
                   JazakAllah Khair — your dua has been recorded.
                 </p>
               )}

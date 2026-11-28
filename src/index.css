@@ -38,76 +38,130 @@
   font-family: var(--font-sans);
 }
 
-/* 2.5D Door Stage */
+/* 3D Hinged Door Perspective */
 .door-perspective {
-  perspective: 1400px;
+  perspective: 1600px;
   perspective-origin: 50% 50%;
 }
 
-/* Subtle pulsing hairline ring for M & S door seal */
-@keyframes seal-pulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.72;
+/* Shimmery Metallic Gold Foil Text (#8A6A2E -> #E8CF8E -> #C49D52) */
+@keyframes foil-sweep {
+  0% {
+    background-position: 0% 50%;
   }
   50% {
-    transform: scale(1.12);
-    opacity: 0.25;
-  }
-}
-
-.seal-ring-pulse {
-  animation: seal-pulse 3.2s ease-in-out infinite;
-}
-
-/* Subtle CSS floating gold dust motes */
-@keyframes mote-drift {
-  0% {
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.65;
-  }
-  80% {
-    opacity: 0.55;
+    background-position: 100% 50%;
   }
   100% {
-    transform: translate3d(14px, -90px, 0);
-    opacity: 0;
+    background-position: 0% 50%;
   }
 }
 
-.gold-mote {
-  position: absolute;
-  border-radius: 9999px;
-  background: radial-gradient(circle, #f3dca4 0%, rgba(214, 180, 108, 0) 70%);
-  animation-name: mote-drift;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
+.gold-foil-heading {
+  background: linear-gradient(110deg, #8a6a2e 0%, #e8cf8e 36%, #c49d52 68%, #8a6a2e 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: foil-sweep 7s ease-in-out infinite;
 }
 
-/* Subtle scroll cue breathing */
-@keyframes scroll-line-breath {
+/* Brushed-Champagne-Gold Primary Architectural Button (Zero Black Box) */
+.btn-gold-architectural {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #c49d52 0%, #e8cf8e 48%, #b3893c 100%);
+  color: #231a15;
+  border: 1px solid rgba(138, 106, 46, 0.55);
+  box-shadow:
+    0 10px 28px rgba(138, 106, 46, 0.24),
+    inset 0 1px 0 rgba(255, 252, 244, 0.8);
+  transition: transform 220ms var(--ease-editorial), box-shadow 220ms var(--ease-editorial);
+}
+
+.btn-gold-architectural::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+  transform: translateX(-110%);
+  transition: transform 600ms var(--ease-editorial);
+  pointer-events: none;
+}
+
+.btn-gold-architectural:hover::after,
+.btn-gold-architectural:active::after {
+  transform: translateX(110%);
+}
+
+.btn-gold-architectural:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 14px 34px rgba(138, 106, 46, 0.32),
+    inset 0 1px 0 rgba(255, 252, 244, 0.92);
+}
+
+/* Frosted-Alabaster Secondary Architectural Button */
+.btn-alabaster-architectural {
+  position: relative;
+  overflow: hidden;
+  background: rgba(250, 247, 242, 0.82);
+  color: #231a15;
+  border: 1px solid rgba(184, 144, 71, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 8px 24px rgba(35, 26, 21, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: transform 220ms var(--ease-editorial), background-color 220ms var(--ease-editorial);
+}
+
+.btn-alabaster-architectural:hover {
+  transform: translateY(-1px);
+  background: rgba(250, 247, 242, 0.95);
+}
+
+/* Volumetric Diagonal Sunbeam Overlay */
+@keyframes sunbeam-breath {
   0%, 100% {
-    transform: scaleY(1);
-    opacity: 0.75;
+    opacity: 0.14;
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: scaleY(0.55);
-    opacity: 0.3;
+    opacity: 0.22;
+    transform: translate3d(12px, 6px, 0);
   }
 }
 
-.scroll-cue-line {
-  transform-origin: top center;
-  animation: scroll-line-breath 2.4s ease-in-out infinite;
+.volumetric-sunbeams {
+  background:
+    linear-gradient(125deg, rgba(255, 232, 185, 0) 15%, rgba(255, 235, 190, 0.55) 32%, rgba(255, 232, 185, 0) 48%),
+    linear-gradient(125deg, rgba(255, 232, 185, 0) 54%, rgba(255, 235, 190, 0.42) 68%, rgba(255, 232, 185, 0) 82%);
+  mix-blend-mode: screen;
+  animation: sunbeam-breath 9s ease-in-out infinite;
+}
+
+/* Reflecting Pool Shimmer */
+@keyframes pool-shimmer {
+  0%, 100% {
+    opacity: 0.42;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scaleX(1.06);
+  }
+}
+
+.water-gold-shimmer {
+  background: radial-gradient(ellipse at 50% 50%, rgba(232, 207, 142, 0.68) 0%, rgba(196, 157, 82, 0.22) 48%, transparent 74%);
+  animation: pool-shimmer 4.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .seal-ring-pulse,
-  .gold-mote,
-  .scroll-cue-line {
+  .gold-foil-heading,
+  .volumetric-sunbeams,
+  .water-gold-shimmer {
     animation: none !important;
   }
   *,
