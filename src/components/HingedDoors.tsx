@@ -1,13 +1,13 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 
 gsap.registerPlugin(useGSAP);
 
 interface HingedDoorsProps {
+  isOpening: boolean;
   prefersReducedMotion: boolean;
   openSpinRef: React.MutableRefObject<number>;
-  onOpeningStart: () => void;
   onOpened: () => void;
 }
 
@@ -15,12 +15,12 @@ interface HingedDoorsProps {
  * Act I — Stationary Outer Carved Marble Archway + Hinged Inner Doors
  * - Outer arch_frame_foreground.png (transparent inner opening) stays FIXED
  * - Inner door_left.png & door_right.png swing inward with 3D perspective & dynamic shadow
- * - 3D Gold M & S Seal is rendered by NoorWebGLStage above the seam; this provides the tap trigger & caption
+ * - Tap trigger is rendered at z-[60] in App.tsx so nothing can ever block pointer/touch events.
  */
 export function HingedDoors({
+  isOpening,
   prefersReducedMotion,
   openSpinRef,
-  onOpeningStart,
   onOpened,
 }: HingedDoorsProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -30,8 +30,6 @@ export function HingedDoors({
   const leftShadowRef = useRef<HTMLDivElement>(null);
   const rightShadowRef = useRef<HTMLDivElement>(null);
   const flareRef = useRef<HTMLDivElement>(null);
-  const promptRef = useRef<HTMLDivElement>(null);
-  const [isOpening, setIsOpening] = useState(false);
 
   useGSAP(
     () => {
@@ -74,16 +72,6 @@ export function HingedDoors({
             ease: 'power2.in',
           },
           0.4,
-        )
-        .to(
-          promptRef.current,
-          {
-            opacity: 0,
-            y: 10,
-            duration: 0.35,
-            ease: 'power2.in',
-          },
-          0,
         )
         // 2. Swing ONLY the inner doors inward while outer stone arch stays stationary
         .to(
@@ -129,19 +117,11 @@ export function HingedDoors({
     { scope: rootRef, dependencies: [isOpening, prefersReducedMotion] },
   );
 
-  const handleOpen = () => {
-    if (isOpening) return;
-    setIsOpening(true);
-    onOpeningStart();
-  };
-
   return (
     <div
       ref={rootRef}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Open Wedding Reception Invitation"
-      className="door-perspective fixed inset-0 z-40 flex h-[100dvh] w-full overflow-hidden"
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-30 flex h-[100dvh] w-full overflow-hidden"
     >
       {/* Inner Carved Door Leaves (seated behind stationary outer arch) */}
       <div className="door-perspective relative z-10 flex h-full w-full">
@@ -226,26 +206,6 @@ export function HingedDoors({
             'radial-gradient(circle, rgba(255,244,210,0.95) 0%, rgba(230,204,142,0.45) 45%, transparent 72%)',
         }}
       />
-
-      {/* Interactive Tap Target over the 3D Gold M & S Medallion + Gold-Foil Caption */}
-      <div
-        ref={promptRef}
-        className="pointer-events-none absolute inset-0 z-50 flex flex-col items-center justify-center px-6"
-      >
-        <button
-          type="button"
-          onClick={handleOpen}
-          disabled={isOpening}
-          aria-label="Tap to Open Invitation"
-          className="pointer-events-auto flex cursor-pointer flex-col items-center focus-visible:outline-2"
-        >
-          {/* Hitbox covering the centered 3D Rub el Hizb Medallion */}
-          <span className="h-48 w-48 rounded-full sm:h-52 sm:w-52" />
-          <span className="btn-gold-architectural font-ceremonial mt-14 rounded-sm px-5 py-2 text-[0.75rem] font-semibold tracking-[0.22em] uppercase">
-            Tap to Open
-          </span>
-        </button>
-      </div>
     </div>
   );
 }

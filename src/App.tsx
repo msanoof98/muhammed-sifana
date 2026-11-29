@@ -82,11 +82,33 @@ export function App() {
 
       {doorsMounted && (
         <HingedDoors
+          isOpening={doorsOpening}
           prefersReducedMotion={prefersReducedMotion}
           openSpinRef={openSpinRef}
-          onOpeningStart={handleOpeningStart}
           onOpened={handleDoorsOpened}
         />
+      )}
+
+      {/* Top-most interactive Tap to Open button (z-[60], above z-30 doors & z-[40] WebGL stage) */}
+      {doorsMounted && !doorsOpening && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Open Wedding Reception Invitation"
+          className="pointer-events-none fixed inset-0 z-[60] flex flex-col items-center justify-center px-6"
+        >
+          <button
+            type="button"
+            onClick={handleOpeningStart}
+            aria-label="Tap to Open Invitation"
+            className="pointer-events-auto flex cursor-pointer flex-col items-center focus-visible:outline-2"
+          >
+            <span className="h-48 w-48 rounded-full sm:h-52 sm:w-52" />
+            <span className="btn-gold-architectural font-ceremonial mt-14 rounded-sm px-5 py-2 text-[0.75rem] font-semibold tracking-[0.22em] uppercase">
+              Tap to Open
+            </span>
+          </button>
+        </div>
       )}
 
       <SunlitHero

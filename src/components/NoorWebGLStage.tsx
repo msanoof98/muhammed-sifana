@@ -195,10 +195,11 @@ export function NoorWebGLStage({
     <div
       aria-hidden="true"
       className={`pointer-events-none fixed inset-0 h-[100dvh] w-full ${
-        doorsOpened ? 'z-[5]' : 'z-[45]'
+        doorsOpened ? 'z-[5]' : 'z-[40]'
       }`}
     >
       <Canvas
+        style={{ pointerEvents: 'none' }}
         camera={{ position: [0, 0, 4.6], fov: 42 }}
         dpr={[1, 2]}
         gl={{
