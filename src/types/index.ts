@@ -1,4 +1,4 @@
-export type ExperiencePhase = 'cover' | 'entering' | 'sanctuary';
+export type ExperiencePhase = 'cover' | 'doors' | 'entering' | 'sanctuary';
 
 export interface DuaWish {
   id: string;
