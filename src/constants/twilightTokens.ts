@@ -19,6 +19,8 @@ export interface FlowVideoSlot {
   durationSec: number;
   desktopSrc: string;
   mobileSrc: string;
+  desktopPoster?: string;
+  mobilePoster?: string;
   /** True only after actual Google Flow / Veo clip has been inspected and saved to public/media/flow/ */
   verified: boolean;
 }
@@ -31,6 +33,8 @@ export const FLOW_VIDEO_SLOTS: Record<VideoAssetId, FlowVideoSlot> = {
     durationSec: 8,
     desktopSrc: '/media/flow/V01_arrival_16x9.mp4',
     mobileSrc: '/media/flow/V01_arrival_9x16.mp4',
+    desktopPoster: '/media/flow/posters/V01_arrival_16x9.jpg',
+    mobilePoster: '/media/flow/posters/V01_arrival_9x16.jpg',
     verified: true,
   },
   V02: {
@@ -67,6 +71,8 @@ export const FLOW_VIDEO_SLOTS: Record<VideoAssetId, FlowVideoSlot> = {
     durationSec: 8,
     desktopSrc: '/media/flow/V05_pavilion_16x9.mp4',
     mobileSrc: '/media/flow/V05_pavilion_9x16.mp4',
+    desktopPoster: '/media/flow/posters/V05_pavilion_16x9.jpg',
+    mobilePoster: '/media/flow/posters/V05_pavilion_9x16.jpg',
     verified: true,
   },
   V06: {
@@ -76,6 +82,8 @@ export const FLOW_VIDEO_SLOTS: Record<VideoAssetId, FlowVideoSlot> = {
     durationSec: 6,
     desktopSrc: '/media/flow/V06_closing_16x9.mp4',
     mobileSrc: '/media/flow/V06_closing_9x16.mp4',
+    desktopPoster: '/media/flow/posters/V06_closing_16x9.jpg',
+    mobilePoster: '/media/flow/posters/V06_closing_9x16.jpg',
     verified: true,
   },
 };

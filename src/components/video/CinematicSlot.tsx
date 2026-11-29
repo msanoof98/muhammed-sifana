@@ -11,7 +11,7 @@ interface CinematicSlotProps {
 
 /**
  * Dedicated slot for verified Google Flow / Veo 24fps cinematic footage
- * with responsive 16:9 desktop & 9:16 mobile source selection.
+ * with responsive 16:9 desktop & 9:16 mobile source selection and poster frames.
  */
 export function CinematicSlot({
   assetId,
@@ -47,11 +47,13 @@ export function CinematicSlot({
   }
 
   const src = isMobile ? slot.mobileSrc : slot.desktopSrc;
+  const poster = isMobile ? slot.mobilePoster : slot.desktopPoster;
 
   return (
     <video
       ref={videoRef}
       src={src}
+      poster={poster}
       muted
       loop={loop}
       playsInline
