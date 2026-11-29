@@ -1,55 +1,53 @@
 /**
- * Subtle procedural WebAudio Tanpura-inspired warm drone & gentle chime
- * unlocked strictly on user gesture, with smooth exponential fade.
+ * Background ambient audio controller.
+ * Plays `/media/audio/ambient-bg.mp3` on explicit user gesture with smooth
+ * volume fade-in/out, looping continuously while unmuted.
  */
 class AmbientSoundscape {
-  private ctx: AudioContext | null = null;
-  private masterGain: GainNode | null = null;
-  private oscs: OscillatorNode[] = [];
+  private audio: HTMLAudioElement | null = null;
+  private fadeTimer: number | null = null;
   private active = false;
+  private readonly targetVolume = 0.28;
+
+  private clearFade(): void {
+    if (this.fadeTimer !== null) {
+      window.clearInterval(this.fadeTimer);
+      this.fadeTimer = null;
+    }
+  }
 
   start(): boolean {
     if (typeof window === 'undefined') return false;
-    if (this.active) return true;
+    if (this.active && this.audio) return true;
+
     try {
-      const AudioCtx =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      if (!AudioCtx) return false;
-
-      if (!this.ctx) {
-        this.ctx = new AudioCtx();
-      }
-      if (this.ctx.state === 'suspended') {
-        void this.ctx.resume();
+      if (!this.audio) {
+        const el = new Audio('/media/audio/ambient-bg.mp3');
+        el.loop = true;
+        el.preload = 'none';
+        el.volume = 0;
+        this.audio = el;
       }
 
-      const master = this.ctx.createGain();
-      master.gain.setValueAtTime(0.0001, this.ctx.currentTime);
-      master.gain.exponentialRampToValueAtTime(0.045, this.ctx.currentTime + 2.4);
+      this.clearFade();
+      this.audio.volume = 0;
+      void this.audio.play().catch(() => {});
 
-      const filter = this.ctx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(640, this.ctx.currentTime);
+      const stepMs = 60;
+      const steps = 25; // ~1.5s gentle fade-in
+      let count = 0;
+      this.fadeTimer = window.setInterval(() => {
+        if (!this.audio) {
+          this.clearFade();
+          return;
+        }
+        count += 1;
+        this.audio.volume = Math.min(this.targetVolume, (this.targetVolume * count) / steps);
+        if (count >= steps) {
+          this.clearFade();
+        }
+      }, stepMs);
 
-      filter.connect(master);
-      master.connect(this.ctx.destination);
-
-      // Gentle D-major / Yaman-inspired resonant harmonic drone (D3, A3, D4, F#4)
-      const freqs = [146.83, 220.0, 293.66, 369.99];
-      this.oscs = freqs.map((freq, idx) => {
-        const osc = this.ctx!.createOscillator();
-        const oscGain = this.ctx!.createGain();
-        osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
-        osc.frequency.setValueAtTime(freq, this.ctx!.currentTime);
-        oscGain.gain.setValueAtTime(idx === 0 ? 0.42 : 0.18 / (idx + 1), this.ctx!.currentTime);
-        osc.connect(oscGain);
-        oscGain.connect(filter);
-        osc.start();
-        return osc;
-      });
-
-      this.masterGain = master;
       this.active = true;
       return true;
     } catch {
@@ -58,36 +56,34 @@ class AmbientSoundscape {
   }
 
   stop(): void {
-    if (!this.ctx || !this.masterGain || !this.active) return;
-    const now = this.ctx.currentTime;
-    try {
-      this.masterGain.gain.cancelScheduledValues(now);
-      this.masterGain.gain.setValueAtTime(Math.max(0.0001, this.masterGain.gain.value), now);
-      this.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
-      const oldOscs = this.oscs;
-      window.setTimeout(() => {
-        oldOscs.forEach((o) => {
-          try {
-            o.stop();
-            o.disconnect();
-          } catch {
-            // ignore
-          }
-        });
-      }, 650);
-    } catch {
-      // ignore
-    }
-    this.oscs = [];
+    if (!this.audio || !this.active) return;
+    this.clearFade();
+
+    const el = this.audio;
+    const startVol = el.volume;
+    const steps = 10; // ~0.5s gentle fade-out
+    let count = 0;
+
+    this.fadeTimer = window.setInterval(() => {
+      count += 1;
+      el.volume = Math.max(0, startVol * (1 - count / steps));
+      if (count >= steps) {
+        this.clearFade();
+        el.pause();
+      }
+    }, 50);
+
     this.active = false;
   }
 
   dispose(): void {
-    this.stop();
-    if (this.ctx) {
-      void this.ctx.close().catch(() => {});
-      this.ctx = null;
+    this.clearFade();
+    if (this.audio) {
+      this.audio.pause();
+      this.audio.src = '';
+      this.audio = null;
     }
+    this.active = false;
   }
 }
 
