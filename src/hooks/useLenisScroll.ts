@@ -12,19 +12,24 @@ export function useLenisScroll(enabled: boolean, prefersReducedMotion: boolean):
     const lenis = new Lenis({
       duration: 1.25,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
       smoothWheel: true,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.8,
     });
 
     lenis.on('scroll', ScrollTrigger.update);
 
-    const tick = (time: number) => {
+    const onTick = (time: number) => {
       lenis.raf(time * 1000);
     };
-    gsap.ticker.add(tick);
+
+    gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
 
     return () => {
-      gsap.ticker.remove(tick);
+      gsap.ticker.remove(onTick);
       lenis.destroy();
     };
   }, [enabled, prefersReducedMotion]);

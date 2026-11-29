@@ -1,28 +1,22 @@
-export interface CountdownState {
-  phase: 'upcoming' | 'live' | 'past';
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-}
+import type { CountdownState } from '../types';
 
-export function computeCountdown(targetIso: string, endIso: string): CountdownState {
+export function computeCountdown(startIso: string, endIso: string): CountdownState {
   const now = Date.now();
-  const target = new Date(targetIso).getTime();
+  const start = new Date(startIso).getTime();
   const end = new Date(endIso).getTime();
 
   if (now >= end) {
-    return { phase: 'past', days: 0, hours: 0, minutes: 0, seconds: 0 };
+    return { phase: 'completed', days: 0, hours: 0, minutes: 0, seconds: 0 };
   }
-  if (now >= target) {
+  if (now >= start) {
     return { phase: 'live', days: 0, hours: 0, minutes: 0, seconds: 0 };
   }
 
-  const diffSec = Math.floor((target - now) / 1000);
-  const days = Math.floor(diffSec / 86400);
-  const hours = Math.floor((diffSec % 86400) / 3600);
-  const minutes = Math.floor((diffSec % 3600) / 60);
-  const seconds = diffSec % 60;
+  const diff = Math.max(0, start - now);
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
 
   return { phase: 'upcoming', days, hours, minutes, seconds };
 }

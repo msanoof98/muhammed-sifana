@@ -1,41 +1,44 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
 import { Volume2, VolumeX } from 'lucide-react';
-import { ClosingAndRsvpDrawer } from './components/ClosingAndRsvpDrawer';
-import { EditorialSchedule } from './components/EditorialSchedule';
-import { HingedDoors } from './components/HingedDoors';
-import { NoorWebGLStage } from './components/NoorWebGLStage';
-import { SunlitHero } from './components/SunlitHero';
+import { GardenStage3D, type StageKinematics } from './components/canvas/GardenStage3D';
+import { StaticSceneFallback } from './components/canvas/StaticSceneFallback';
+import { WebGLErrorBoundary } from './components/canvas/WebGLErrorBoundary';
+import { SceneAInvitation } from './components/scenes/SceneAInvitation';
+import { SceneBEntranceOverlay } from './components/scenes/SceneBEntranceOverlay';
+import { SceneCRoyalPavilion } from './components/scenes/SceneCRoyalPavilion';
+import { SceneDCelebration } from './components/scenes/SceneDCelebration';
+import { SceneEClosing } from './components/scenes/SceneEClosing';
 import { useLenisScroll } from './hooks/useLenisScroll';
 import { useReducedMotion } from './hooks/useReducedMotion';
+import type { ExperiencePhase } from './types';
 import { ambientAudio } from './utils/ambientAudio';
 
 export function App() {
   const prefersReducedMotion = useReducedMotion();
-  const [doorsMounted, setDoorsMounted] = useState(true);
-  const [doorsOpening, setDoorsOpening] = useState(false);
+  const [phase, setPhase] = useState<ExperiencePhase>('cover');
   const [audioPlaying, setAudioPlaying] = useState(false);
 
+  const kinematicsRef = useRef<StageKinematics>({
+    doorAngle: 0,
+    cameraProgress: 0,
+    lightBloom: 0,
+  });
   const scrollProgressRef = useRef(0);
-  const openSpinRef = useRef(0);
+  const entranceTlRef = useRef<gsap.core.Timeline | null>(null);
 
-  // Lock scroll until hinged palace doors start opening
+  // Lock vertical scroll while the sealed invitation & portal entrance play
   useEffect(() => {
-    const locked = doorsMounted && !doorsOpening;
+    const locked = phase !== 'sanctuary';
     document.documentElement.style.overflowY = locked ? 'hidden' : 'auto';
     document.body.style.overflowY = locked ? 'hidden' : 'auto';
     return () => {
       document.documentElement.style.overflowY = 'auto';
       document.body.style.overflowY = 'auto';
     };
-  }, [doorsMounted, doorsOpening]);
+  }, [phase]);
 
-  useEffect(() => {
-    return () => {
-      ambientAudio.dispose();
-    };
-  }, []);
-
-  // Track normalized scroll progress (0..1) for R3F 3D artifacts
+  // Normalized scroll progress (0..1) fed directly to R3F camera & jhumar
   useEffect(() => {
     const onScroll = () => {
       const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
@@ -46,93 +49,156 @@ export function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useLenisScroll(!doorsMounted, prefersReducedMotion);
+  useEffect(() => {
+    return () => {
+      entranceTlRef.current?.kill();
+      ambientAudio.dispose();
+    };
+  }, []);
 
-  const handleOpeningStart = useCallback(() => {
-    setDoorsOpening(true);
+  useLenisScroll(phase === 'sanctuary', prefersReducedMotion);
+
+  const handleSkipIntro = useCallback(() => {
+    entranceTlRef.current?.kill();
+    kinematicsRef.current = {
+      doorAngle: 1.72,
+      cameraProgress: 1,
+      lightBloom: 0,
+    };
+    setPhase('sanctuary');
+  }, []);
+
+  const handleEnterGarden = useCallback(() => {
     const started = ambientAudio.start();
-    if (started) {
-      setAudioPlaying(true);
-    }
-  }, []);
+    if (started) setAudioPlaying(true);
 
-  const handleDoorsOpened = useCallback(() => {
-    setDoorsMounted(false);
-  }, []);
+    if (prefersReducedMotion) {
+      handleSkipIntro();
+      return;
+    }
+
+    setPhase('entering');
+    entranceTlRef.current?.kill();
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        setPhase('sanctuary');
+      },
+    });
+
+    // 1. Subtle approach + latch crack breakaway
+    tl.to(kinematicsRef.current, {
+      cameraProgress: 0.14,
+      doorAngle: 0.06,
+      duration: 0.45,
+      ease: 'power2.inOut',
+    })
+      // 2. Heavy ivory double doors swing inward around real outer hinges
+      .to(
+        kinematicsRef.current,
+        {
+          doorAngle: 1.72,
+          duration: 1.75,
+          ease: 'power3.inOut',
+        },
+        0.38,
+      )
+      // 3. Camera dollies smoothly through the open doorway into the Royal Pavilion
+      .to(
+        kinematicsRef.current,
+        {
+          cameraProgress: 1,
+          duration: 1.75,
+          ease: 'power2.inOut',
+        },
+        0.88,
+      )
+      // 4. Warm golden morning light bloom peaks as guest crosses threshold
+      .to(
+        kinematicsRef.current,
+        {
+          lightBloom: 0.9,
+          duration: 0.7,
+          ease: 'power2.out',
+        },
+        1.15,
+      )
+      .to(
+        kinematicsRef.current,
+        {
+          lightBloom: 0,
+          duration: 0.85,
+          ease: 'power2.inOut',
+        },
+        1.85,
+      );
+
+    entranceTlRef.current = tl;
+  }, [prefersReducedMotion, handleSkipIntro]);
 
   const handleToggleAudio = useCallback(() => {
     if (audioPlaying) {
       ambientAudio.stop();
       setAudioPlaying(false);
     } else {
-      const started = ambientAudio.start();
-      setAudioPlaying(started);
+      setAudioPlaying(ambientAudio.start());
     }
   }, [audioPlaying]);
 
   return (
-    <main className="relative min-h-screen w-full bg-[#F5EFE6] text-[#231A15]">
-      <NoorWebGLStage
-        doorsOpening={doorsOpening}
-        doorsOpened={!doorsMounted}
-        scrollProgressRef={scrollProgressRef}
-        openSpinRef={openSpinRef}
-        prefersReducedMotion={prefersReducedMotion}
-      />
-
-      {doorsMounted && (
-        <HingedDoors
-          isOpening={doorsOpening}
+    <main className="relative min-h-screen w-full bg-[#FDF6F4] text-[#3B1820]">
+      {/* Persistent 3D WebGL Architectural Stage (Mughal Doors -> Royal Pavilion & 22k Gold Jhumar) */}
+      <WebGLErrorBoundary fallback={<StaticSceneFallback phase={phase} />}>
+        <GardenStage3D
+          phase={phase}
+          kinematicsRef={kinematicsRef}
+          scrollProgressRef={scrollProgressRef}
           prefersReducedMotion={prefersReducedMotion}
-          openSpinRef={openSpinRef}
-          onOpened={handleDoorsOpened}
         />
-      )}
+      </WebGLErrorBoundary>
 
-      {/* Top-most interactive Tap to Open button (z-[60], above z-30 doors & z-[40] WebGL stage) */}
-      {doorsMounted && !doorsOpening && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Open Wedding Reception Invitation"
-          className="pointer-events-none fixed inset-0 z-[60] flex flex-col items-center justify-center px-6"
-        >
-          <button
-            type="button"
-            onClick={handleOpeningStart}
-            aria-label="Tap to Open Invitation"
-            className="pointer-events-auto flex cursor-pointer flex-col items-center focus-visible:outline-2"
-          >
-            <span className="h-48 w-48 rounded-full sm:h-52 sm:w-52" />
-            <span className="btn-gold-architectural font-ceremonial mt-14 rounded-sm px-5 py-2 text-[0.75rem] font-semibold tracking-[0.22em] uppercase">
-              Tap to Open
-            </span>
-          </button>
-        </div>
-      )}
-
-      <SunlitHero
-        doorsOpening={doorsOpening}
+      {/* Scene A — The Invitation Cover */}
+      <SceneAInvitation
+        visible={phase === 'cover'}
+        onEnter={handleEnterGarden}
+        onSkip={handleSkipIntro}
         prefersReducedMotion={prefersReducedMotion}
       />
 
-      {doorsOpening && (
+      {/* Scene B — Portal Entrance Caption */}
+      <SceneBEntranceOverlay active={phase === 'entering'} />
+
+      {/* Scenes C, D & E — Connected Editorial Scroll Journey */}
+      <div className="relative z-10">
+        <SceneCRoyalPavilion
+          visible={phase === 'sanctuary'}
+          prefersReducedMotion={prefersReducedMotion}
+        />
+
+        {phase === 'sanctuary' && (
+          <>
+            <SceneDCelebration prefersReducedMotion={prefersReducedMotion} />
+            <SceneEClosing prefersReducedMotion={prefersReducedMotion} />
+          </>
+        )}
+      </div>
+
+      {/* Subtle Ambient Soundscape Toggle */}
+      {phase !== 'cover' && (
         <button
           type="button"
           onClick={handleToggleAudio}
           aria-label={audioPlaying ? 'Mute ambient soundscape' : 'Play ambient soundscape'}
           aria-pressed={audioPlaying}
-          className="btn-alabaster-architectural fixed bottom-4 right-4 z-30 inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full sm:bottom-6 sm:right-6"
+          className="btn-vellum-outline fixed bottom-5 right-5 z-40 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full sm:bottom-7 sm:right-7"
         >
           {audioPlaying ? (
-            <Volume2 className="h-4 w-4 text-[#B89047]" />
+            <Volume2 className="h-4 w-4 text-[#8A651E]" />
           ) : (
-            <VolumeX className="h-4 w-4 text-[#635449]" />
+            <VolumeX className="h-4 w-4 text-[#6E474F]" />
           )}
         </button>
       )}
-      <EditorialSchedule prefersReducedMotion={prefersReducedMotion} />
-      <ClosingAndRsvpDrawer prefersReducedMotion={prefersReducedMotion} />
     </main>
   );
 }
