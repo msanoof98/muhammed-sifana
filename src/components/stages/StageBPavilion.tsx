@@ -26,16 +26,16 @@ export function StageBPavilion({ prefersReducedMotion }: StageBPavilionProps) {
 
       gsap.fromTo(
         '.stage-b-video',
-        { opacity: 0.35, filter: 'blur(8px)' },
+        { opacity: 0.45, filter: 'blur(6px)' },
         {
           opacity: 1,
           filter: 'blur(0px)',
-          duration: 1.2,
+          duration: 1.0,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 78%',
-            end: 'top 25%',
+            start: 'top 85%',
+            end: 'top 52%',
             scrub: true,
           },
         },

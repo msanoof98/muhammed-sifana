@@ -75,6 +75,59 @@
   }
 }
 
+@keyframes scrollBreath {
+  0%,
+  100% {
+    transform: scaleY(0.65);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 0.95;
+  }
+}
+
+.scroll-hairline {
+  animation: scrollBreath 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.editorial-action {
+  position: relative;
+  transition: color 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-action::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b58b51, transparent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-action:hover::after,
+.editorial-action:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.editorial-action:active {
+  transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hairline {
+    animation: none;
+  }
+  .editorial-action,
+  .editorial-action::after {
+    transition: none;
+  }
+}
+
 /* Cotton-rag paper texture overlay (subtle physical grain, zero visual noise) */
 .paper-cotton-grain {
   background-image:

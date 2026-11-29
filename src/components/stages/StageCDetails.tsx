@@ -274,7 +274,7 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
               href={INVITATION.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-ui inline-flex min-h-[40px] items-center gap-2 text-[0.74rem] font-medium tracking-[0.18em] text-[#E3D1AD] uppercase transition-colors hover:text-[#B58B51]"
+              className="editorial-action font-ui inline-flex min-h-[40px] items-center gap-2 text-[0.74rem] font-medium tracking-[0.18em] text-[#E3D1AD] uppercase hover:text-[#B58B51]"
             >
               <MapPin className="h-3.5 w-3.5 text-[#B58B51]" aria-hidden="true" />
               Get Directions
@@ -288,7 +288,7 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
               type="button"
               onClick={() => setCalendarOpen((prev) => !prev)}
               aria-expanded={calendarOpen}
-              className="font-ui inline-flex min-h-[40px] cursor-pointer items-center gap-2 text-[0.74rem] font-medium tracking-[0.18em] text-[#E3D1AD] uppercase transition-colors hover:text-[#B58B51]"
+              className="editorial-action font-ui inline-flex min-h-[40px] cursor-pointer items-center gap-2 text-[0.74rem] font-medium tracking-[0.18em] text-[#E3D1AD] uppercase hover:text-[#B58B51]"
             >
               <Calendar className="h-3.5 w-3.5 text-[#B58B51]" aria-hidden="true" />
               {icsSaved ? 'Saved (.ics)' : 'Add to Calendar'}
@@ -301,7 +301,7 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="font-ui inline-flex min-h-[40px] cursor-pointer items-center gap-2 text-[0.74rem] font-semibold tracking-[0.18em] text-[#B58B51] uppercase transition-colors hover:text-[#E3D1AD]"
+              className="editorial-action font-ui inline-flex min-h-[40px] cursor-pointer items-center gap-2 text-[0.74rem] font-semibold tracking-[0.18em] text-[#B58B51] uppercase hover:text-[#E3D1AD]"
             >
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               RSVP
@@ -315,7 +315,7 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
               type="button"
               onClick={handleShare}
               aria-live="polite"
-              className="font-ui inline-flex min-h-[40px] cursor-pointer items-center gap-2 text-[0.74rem] font-medium tracking-[0.18em] text-[#E3D1AD] uppercase transition-colors hover:text-[#B58B51]"
+              className="editorial-action font-ui inline-flex min-h-[40px] cursor-pointer items-center gap-2 text-[0.74rem] font-medium tracking-[0.18em] text-[#E3D1AD] uppercase hover:text-[#B58B51]"
             >
               {shareCopied ? (
                 <Check className="h-3.5 w-3.5 text-[#B58B51]" aria-hidden="true" />
@@ -326,29 +326,38 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
             </button>
           </div>
 
-          {calendarOpen && (
-            <div className="flex flex-wrap items-center justify-center gap-5 pt-1 text-[0.95rem]">
-              <a
-                href={getGoogleCalendarUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setCalendarOpen(false)}
-                className="font-prose text-[#E3D1AD] underline decoration-[#B58B51]/70 underline-offset-4 transition-colors hover:text-[#B58B51]"
-              >
-                Google Calendar
-              </a>
-              <span aria-hidden="true" className="text-[#B58B51]">
-                ·
-              </span>
-              <button
-                type="button"
-                onClick={handleDownloadIcs}
-                className="font-prose cursor-pointer text-[#E3D1AD] underline decoration-[#B58B51]/70 underline-offset-4 transition-colors hover:text-[#B58B51]"
-              >
-                Apple / Outlook (.ics)
-              </button>
+          <div
+            aria-hidden={!calendarOpen}
+            className={`grid transition-all duration-300 ease-out ${
+              calendarOpen ? 'grid-rows-[1fr] opacity-100' : 'pointer-events-none grid-rows-[0fr] opacity-0'
+            }`}
+          >
+            <div className="overflow-hidden">
+              <div className="flex flex-wrap items-center justify-center gap-5 pt-1 text-[0.98rem]">
+                <a
+                  href={getGoogleCalendarUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabIndex={calendarOpen ? 0 : -1}
+                  onClick={() => setCalendarOpen(false)}
+                  className="font-editorial text-[#E3D1AD] underline decoration-[#B58B51]/70 underline-offset-4 transition-colors hover:text-[#B58B51]"
+                >
+                  Google Calendar
+                </a>
+                <span aria-hidden="true" className="text-[#B58B51]">
+                  ·
+                </span>
+                <button
+                  type="button"
+                  tabIndex={calendarOpen ? 0 : -1}
+                  onClick={handleDownloadIcs}
+                  className="font-editorial cursor-pointer text-[#E3D1AD] underline decoration-[#B58B51]/70 underline-offset-4 transition-colors hover:text-[#B58B51]"
+                >
+                  Apple / Outlook (.ics)
+                </button>
+              </div>
             </div>
-          )}
+          </div>
         </nav>
 
         {/* Gratitude Closing */}

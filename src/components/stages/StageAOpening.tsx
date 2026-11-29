@@ -118,7 +118,7 @@ export function StageAOpening({ prefersReducedMotion }: StageAOpeningProps) {
         <span className="font-ui text-[0.62rem] tracking-[0.26em] text-[#C8B7B1]/80 uppercase">
           Scroll
         </span>
-        <span className="h-7 w-px bg-gradient-to-b from-[#B58B51]/80 to-transparent" />
+        <span className="scroll-hairline block h-7 w-px origin-top bg-gradient-to-b from-[#B58B51]/90 to-transparent" />
       </div>
     </section>
   );
