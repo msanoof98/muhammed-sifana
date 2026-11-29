@@ -176,7 +176,7 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
     >
       {/* Supporting Twilight Courtyard & Reflecting Pool Loop (V06) */}
       <div className="pointer-events-none absolute inset-0">
-        <CinematicSlot assetId="V06" active className="opacity-75" />
+        <CinematicSlot assetId="V06" active className="opacity-85" />
       </div>
 
       {/* Restrained RAEA Champagne Embers Accent */}
@@ -189,7 +189,7 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
           loop
           playsInline
           preload="metadata"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35 mix-blend-screen"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30 mix-blend-screen"
         />
       )}
 
@@ -199,24 +199,24 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, #10182B 0%, rgba(16,24,43,0.78) 28%, rgba(16,24,43,0.82) 72%, rgba(16,24,43,0.96) 100%)',
+            'linear-gradient(180deg, #10182B 0%, rgba(16,24,43,0.68) 30%, rgba(16,24,43,0.72) 72%, rgba(16,24,43,0.92) 100%)',
         }}
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[680px]">
         {/* Date & Time */}
         <div className="stage-c-reveal">
-          <p className="font-ui text-[0.72rem] font-semibold tracking-[0.3em] text-[#B58B51] uppercase">
+          <p className="font-ui text-[0.72rem] font-medium tracking-[0.28em] text-[#B58B51] uppercase">
             Reception Details
           </p>
 
-          <h2 className="font-editorial mt-5 text-[clamp(1.85rem,4.8vw,3rem)] leading-tight font-normal text-[#E3D1AD]">
+          <h2 className="font-editorial mt-5 text-[clamp(1.9rem,4.8vw,3.1rem)] leading-tight font-medium text-[#E3D1AD]">
             {INVITATION.dateDisplay}
           </h2>
-          <p className="font-prose mt-2 text-[1.125rem] font-medium text-[#C8B7B1] tabular-nums sm:text-[1.25rem]">
+          <p className="font-editorial mt-2 text-[1.15rem] font-normal text-[#C8B7B1] tabular-nums sm:text-[1.28rem]">
             {INVITATION.timeDisplay}
           </p>
-          <p className="font-ui mt-2 text-[0.72rem] tracking-[0.22em] text-[#B58B51]/90 uppercase">
+          <p className="font-ui mt-2 text-[0.72rem] tracking-[0.2em] text-[#B58B51]/90 uppercase">
             {INVITATION.hijriDate}
           </p>
         </div>
@@ -253,13 +253,13 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
 
         {/* Venue & Address */}
         <div className="stage-c-reveal mt-11">
-          <p className="font-ui text-[0.7rem] font-semibold tracking-[0.28em] text-[#B58B51] uppercase">
+          <p className="font-ui text-[0.7rem] font-medium tracking-[0.26em] text-[#B58B51] uppercase">
             Venue
           </p>
-          <h3 className="font-editorial mt-2.5 text-[clamp(1.6rem,4vw,2.25rem)] leading-snug font-normal text-[#E3D1AD]">
+          <h3 className="font-editorial mt-2.5 text-[clamp(1.65rem,4.2vw,2.35rem)] leading-snug font-medium text-[#E3D1AD]">
             {INVITATION.venueName}
           </h3>
-          <p className="font-prose mt-1.5 text-[1.04rem] text-[#C8B7B1] sm:text-[1.125rem]">
+          <p className="font-editorial mt-1.5 text-[1.08rem] font-normal text-[#C8B7B1] sm:text-[1.16rem]">
             {INVITATION.venueAddress}
           </p>
         </div>
@@ -353,12 +353,12 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
 
         {/* Gratitude Closing */}
         <div className="stage-c-reveal mt-16">
-          <p className="font-editorial mx-auto max-w-[34ch] text-[clamp(1.25rem,3.2vw,1.7rem)] italic leading-snug text-[#E3D1AD]/90">
+          <p className="font-editorial mx-auto max-w-[34ch] text-[clamp(1.3rem,3.4vw,1.8rem)] italic leading-snug font-normal text-[#E3D1AD]/90">
             {INVITATION.closingMessage}
           </p>
 
-          <p className="font-ui mt-10 text-[0.7rem] tracking-[0.22em] text-[#65738C] uppercase">
-            {INVITATION.groom} &amp; {INVITATION.bride} · 25 January 2027
+          <p className="font-editorial mt-10 text-[1.02rem] tracking-[0.04em] font-medium text-[#C8B7B1]/80">
+            {INVITATION.groom} <span className="italic text-[#B58B51]">&amp;</span> {INVITATION.bride} · {INVITATION.dateDisplay}
           </p>
         </div>
       </div>

@@ -25,7 +25,7 @@ export function StageAOpening({ prefersReducedMotion }: StageAOpeningProps) {
       gsap.fromTo(
         '.stage-a-video',
         { opacity: 0 },
-        { opacity: 0.92, duration: 1.6, ease: 'power2.out' },
+        { opacity: 1, duration: 1.6, ease: 'power2.out' },
       );
 
       gsap.from('.stage-a-reveal', {
@@ -50,23 +50,23 @@ export function StageAOpening({ prefersReducedMotion }: StageAOpeningProps) {
     >
       {/* Full-Screen Palace Establishing Video (V01 — 16:9 desktop / 9:16 mobile) */}
       <div className="stage-a-video pointer-events-none absolute inset-0">
-        <CinematicSlot assetId="V01" active className="opacity-95" />
+        <CinematicSlot assetId="V01" active />
       </div>
 
-      {/* Balanced Twilight Vignette */}
+      {/* Balanced Twilight Vignette — preserves palace highlight & shadow detail */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse at 50% 42%, rgba(38,52,74,0.16) 0%, rgba(16,24,43,0.66) 68%, rgba(16,24,43,0.96) 100%)',
+            'radial-gradient(ellipse at 50% 44%, rgba(16,24,43,0.14) 0%, rgba(16,24,43,0.52) 66%, rgba(16,24,43,0.88) 100%)',
         }}
       />
 
       {/* Seamless Bottom Dissolve into Stage B */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28"
         style={{
           background: 'linear-gradient(180deg, rgba(16,24,43,0) 0%, #10182B 100%)',
         }}
@@ -81,35 +81,31 @@ export function StageAOpening({ prefersReducedMotion }: StageAOpeningProps) {
         >
           {INVITATION.bismillahArabic}
         </p>
-        <p className="stage-a-reveal font-ui text-[0.7rem] font-medium tracking-[0.32em] text-[#B58B51] uppercase">
+        <p className="stage-a-reveal font-ui text-[0.7rem] font-medium tracking-[0.28em] text-[#B58B51] uppercase">
           {INVITATION.eventOverline}
         </p>
       </header>
 
       {/* Center Editorial Hierarchy — Couple Names & Concise Invitation */}
       <div className="relative z-10 mx-auto flex max-w-[760px] flex-col items-center">
-        <h1 className="stage-a-reveal font-editorial flex flex-col items-center gap-1 text-[clamp(2rem,5.4vw,4rem)] leading-[1.06] font-normal tracking-[0.06em] text-[#E3D1AD] uppercase">
-          <span className="whitespace-nowrap">{INVITATION.groom}</span>
-          <span className="text-champagne-foil my-1 font-prose text-[clamp(1.5rem,3.6vw,2.3rem)] italic lowercase">
+        <h1 className="stage-a-reveal font-editorial flex flex-col items-center gap-1 text-[clamp(2.25rem,5.8vw,4.35rem)] leading-[1.08] font-medium tracking-[0.015em] text-[#E3D1AD]">
+          <span>{INVITATION.groom}</span>
+          <span className="text-champagne-foil my-1 text-[clamp(1.65rem,3.8vw,2.5rem)] font-normal italic">
             &amp;
           </span>
-          <span className="whitespace-nowrap">{INVITATION.bride}</span>
+          <span>{INVITATION.bride}</span>
         </h1>
 
         <div
           aria-hidden="true"
-          className="stage-a-reveal my-6 flex w-36 items-center gap-3"
-        >
-          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#B58B51]" />
-          <span className="h-1.5 w-1.5 rotate-45 bg-[#B58B51]" />
-          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#B58B51]" />
-        </div>
+          className="stage-a-reveal my-6 h-px w-24 bg-gradient-to-r from-transparent via-[#B58B51]/80 to-transparent"
+        />
 
-        <p className="stage-a-reveal font-prose max-w-[42ch] text-[1.05rem] leading-relaxed text-[#E3D1AD]/90 sm:text-[1.18rem]">
+        <p className="stage-a-reveal font-editorial max-w-[40ch] text-[1.125rem] leading-[1.6] font-normal text-[#E3D1AD]/95 sm:text-[1.25rem]">
           {INVITATION.invitationLine}
         </p>
 
-        <p className="stage-a-reveal font-ui mt-4 text-[0.74rem] font-medium tracking-[0.26em] text-[#B58B51] uppercase">
+        <p className="stage-a-reveal font-ui mt-4 text-[0.74rem] font-medium tracking-[0.22em] text-[#B58B51] uppercase">
           {INVITATION.dateDisplay}
         </p>
       </div>
@@ -119,7 +115,7 @@ export function StageAOpening({ prefersReducedMotion }: StageAOpeningProps) {
         aria-hidden="true"
         className="stage-a-reveal relative z-10 flex flex-col items-center gap-2"
       >
-        <span className="font-ui text-[0.62rem] tracking-[0.28em] text-[#C8B7B1]/75 uppercase">
+        <span className="font-ui text-[0.62rem] tracking-[0.26em] text-[#C8B7B1]/80 uppercase">
           Scroll
         </span>
         <span className="h-7 w-px bg-gradient-to-b from-[#B58B51]/80 to-transparent" />

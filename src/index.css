@@ -25,7 +25,7 @@
     margin: 0;
     background-color: var(--midnight-ink);
     color: var(--warm-ivory);
-    font-family: 'EB Garamond', Georgia, serif;
+    font-family: 'Cormorant Garamond', Georgia, serif;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -33,11 +33,11 @@
 }
 
 .font-editorial {
-  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Cormorant Garamond', Georgia, serif;
 }
 
 .font-prose {
-  font-family: 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Cormorant Garamond', Georgia, serif;
 }
 
 .font-ui {
@@ -45,7 +45,7 @@
 }
 
 .font-arabic {
-  font-family: 'Amiri', 'Cormorant Garamond', serif;
+  font-family: 'Amiri', serif;
 }
 
 /* Champagne gold foil gradient text */

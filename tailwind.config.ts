@@ -29,8 +29,8 @@ export default {
         'soft-mauve': '#C8B7B1',
       },
       fontFamily: {
-        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-        garamond: ['"EB Garamond"', 'Cormorant Garamond', 'Georgia', 'serif'],
+        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        garamond: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         sans: ['"Montserrat"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
