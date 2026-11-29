@@ -24,7 +24,7 @@ class AmbientSoundscape {
       if (!this.audio) {
         const el = new Audio('/media/audio/ambient-bg.mp3');
         el.loop = true;
-        el.preload = 'none';
+        el.preload = 'metadata';
         el.volume = 0;
         this.audio = el;
       }
@@ -33,8 +33,8 @@ class AmbientSoundscape {
       this.audio.volume = 0;
       void this.audio.play().catch(() => {});
 
-      const stepMs = 60;
-      const steps = 25; // ~1.5s gentle fade-in
+      const stepMs = 50;
+      const steps = 7; // ~0.35s crisp fade-in so music is audible immediately
       let count = 0;
       this.fadeTimer = window.setInterval(() => {
         if (!this.audio) {
