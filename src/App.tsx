@@ -1,24 +1,83 @@
+import { useCallback, useEffect, useState } from 'react';
 import { StageAOpening } from './components/stages/StageAOpening';
-import { StageBPavilion } from './components/stages/StageBPavilion';
+import { StageBFamily } from './components/stages/StageBFamily';
 import { StageCDetails } from './components/stages/StageCDetails';
+import { StageDActions } from './components/stages/StageDActions';
+import { CinematicControls } from './components/video/CinematicControls';
+import { PersistentCinemaLayer, type LightingMode } from './components/video/PersistentCinemaLayer';
 import { useLenisScroll } from './hooks/useLenisScroll';
 import { useReducedMotion } from './hooks/useReducedMotion';
+import { ambientAudio } from './utils/ambientAudio';
 
 export function App() {
   const prefersReducedMotion = useReducedMotion();
+  const [videoPlaying, setVideoPlaying] = useState(true);
+  const [lighting, setLighting] = useState<LightingMode>('moonlit');
+  const [audioPlaying, setAudioPlaying] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   useLenisScroll(true, prefersReducedMotion);
 
+  useEffect(() => {
+    const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFsChange);
+      ambientAudio.dispose();
+    };
+  }, []);
+
+  const handleToggleVideo = useCallback(() => {
+    setVideoPlaying((prev) => !prev);
+  }, []);
+
+  const handleToggleLighting = useCallback(() => {
+    setLighting((prev) => (prev === 'moonlit' ? 'golden' : 'moonlit'));
+  }, []);
+
+  const handleToggleAudio = useCallback(() => {
+    if (audioPlaying) {
+      ambientAudio.stop();
+      setAudioPlaying(false);
+    } else {
+      setAudioPlaying(ambientAudio.start());
+    }
+  }, [audioPlaying]);
+
+  const handleToggleFullscreen = useCallback(() => {
+    if (!document.fullscreenElement) {
+      void document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      void document.exitFullscreen?.().catch(() => {});
+    }
+  }, []);
+
   return (
     <main className="relative min-h-screen w-full bg-[#10182B] text-[#E3D1AD]">
-      {/* Stage A — Cinematic Opening (Palace Establishing Footage) */}
+      {/* Single Persistent Continuous 43.2s Seamless-Loop Cinema Layer */}
+      <PersistentCinemaLayer
+        playing={videoPlaying}
+        lighting={lighting}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      {/* Four Connected Editorial Stages */}
       <StageAOpening prefersReducedMotion={prefersReducedMotion} />
-
-      {/* Stage B — Royal Pavilion Reveal (Chandelier & Pavilion Footage) */}
-      <StageBPavilion prefersReducedMotion={prefersReducedMotion} />
-
-      {/* Stage C — Reception Details (Date, Time, Venue, Directions, Calendar, RSVP, Share) */}
+      <StageBFamily prefersReducedMotion={prefersReducedMotion} />
       <StageCDetails prefersReducedMotion={prefersReducedMotion} />
+      <StageDActions prefersReducedMotion={prefersReducedMotion} />
+
+      {/* Minimalist Cinematic Controls */}
+      <CinematicControls
+        videoPlaying={videoPlaying}
+        onToggleVideo={handleToggleVideo}
+        lighting={lighting}
+        onToggleLighting={handleToggleLighting}
+        audioPlaying={audioPlaying}
+        onToggleAudio={handleToggleAudio}
+        isFullscreen={isFullscreen}
+        onToggleFullscreen={handleToggleFullscreen}
+      />
     </main>
   );
 }
