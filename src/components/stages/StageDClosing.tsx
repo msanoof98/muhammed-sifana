@@ -88,7 +88,7 @@ export function StageDClosing({ prefersReducedMotion }: StageDClosingProps) {
           {INVITATION.groom} <span className="text-champagne-foil italic">&amp;</span> {INVITATION.bride}
         </p>
 
-        <p className="stage-d-reveal font-ui mt-3 text-[0.68rem] tracking-[0.22em] text-[#C8B7B1]/75 uppercase">
+        <p className="stage-d-reveal font-ui mt-3 text-[0.68rem] tracking-[0.22em] text-[#E3D1AD]/85 uppercase drop-shadow-[0_1px_6px_rgba(16,24,43,0.85)]">
           Palakkad · {INVITATION.dateDisplay}
         </p>
       </div>

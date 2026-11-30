@@ -163,7 +163,7 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
                     href={INVITATION.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#B58B51]/55 bg-[#B58B51]/15 px-4 py-2 font-ui text-[0.7rem] font-medium tracking-[0.16em] text-[#E3D1AD] uppercase transition-colors hover:border-[#B58B51] hover:bg-[#B58B51]/25"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#B58B51]/55 bg-[#B58B51]/15 px-4 py-2 font-ui text-[0.7rem] font-medium tracking-[0.16em] text-[#E3D1AD] uppercase transition-colors hover:border-[#B58B51] hover:bg-[#B58B51]/25 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#B58B51]"
                   >
                     <MapPin size={14} className="text-[#B58B51]" />
                     <span>Get Directions</span>
@@ -173,7 +173,7 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
                     href={getGoogleCalendarUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#B58B51]/35 bg-[#26344A]/50 px-4 py-2 font-ui text-[0.7rem] font-medium tracking-[0.16em] text-[#E3D1AD] uppercase transition-colors hover:border-[#B58B51]/75 hover:bg-[#26344A]/80"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#B58B51]/35 bg-[#26344A]/50 px-4 py-2 font-ui text-[0.7rem] font-medium tracking-[0.16em] text-[#E3D1AD] uppercase transition-colors hover:border-[#B58B51]/75 hover:bg-[#26344A]/80 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#B58B51]"
                   >
                     <CalendarPlus size={14} className="text-[#B58B51]" />
                     <span>Google Calendar</span>
@@ -182,10 +182,10 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
                   <button
                     type="button"
                     onClick={downloadIcsFile}
-                    className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-[#B58B51]/35 bg-[#26344A]/50 px-4 py-2 font-ui text-[0.7rem] font-medium tracking-[0.16em] text-[#E3D1AD] uppercase transition-colors hover:border-[#B58B51]/75 hover:bg-[#26344A]/80"
+                    className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[#B58B51]/35 bg-[#26344A]/50 px-4 py-2 font-ui text-[0.7rem] font-medium tracking-[0.16em] text-[#E3D1AD] uppercase transition-colors hover:border-[#B58B51]/75 hover:bg-[#26344A]/80 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#B58B51]"
                   >
                     <Download size={14} className="text-[#B58B51]" />
-                    <span>Add .ICS</span>
+                    <span>Apple / Outlook</span>
                   </button>
                 </div>
               </div>

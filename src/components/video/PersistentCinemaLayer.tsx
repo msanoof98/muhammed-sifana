@@ -69,7 +69,7 @@ export function PersistentCinemaLayer({
     return () => window.removeEventListener('pointermove', onPointerMove);
   }, [prefersReducedMotion]);
 
-  // Lightweight atmospheric drifting particles (reduced on mobile)
+  // Interactive Noor fireflies with soft radial lantern bloom & visibility-aware rAF
   useEffect(() => {
     if (prefersReducedMotion) return;
     const canvas = particleCanvasRef.current;
@@ -78,6 +78,13 @@ export function PersistentCinemaLayer({
     if (!ctx) return;
 
     let rafId = 0;
+    const pointer = { x: -9999, y: -9999 };
+    const onPointer = (e: PointerEvent) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+    };
+    window.addEventListener('pointermove', onPointer, { passive: true });
+
     const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
@@ -85,37 +92,80 @@ export function PersistentCinemaLayer({
     resize();
     window.addEventListener('resize', resize, { passive: true });
 
-    const count = isMobile ? 8 : 20;
-    const particles = Array.from({ length: count }, () => ({
+    const count = isMobile ? 10 : 22;
+    const fireflies = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      r: 0.9 + Math.random() * 1.4,
-      vx: (Math.random() - 0.5) * 0.18,
-      vy: -0.14 - Math.random() * 0.22,
-      alpha: 0.16 + Math.random() * 0.28,
+      r: 1.6 + Math.random() * 2.2,
+      vx: (Math.random() - 0.5) * 0.2,
+      vy: -0.15 - Math.random() * 0.25,
+      phase: i * 0.85,
+      baseAlpha: 0.22 + Math.random() * 0.34,
     }));
 
-    const tick = () => {
+    const coreColor =
+      lighting === 'moonlight'
+        ? 'rgba(227, 209, 173, 0.85)'
+        : lighting === 'golden'
+          ? 'rgba(243, 208, 138, 0.95)'
+          : 'rgba(227, 209, 173, 0.9)';
+    const glowColor =
+      lighting === 'moonlight'
+        ? 'rgba(200, 183, 177, 0)'
+        : 'rgba(181, 139, 81, 0)';
+
+    const tick = (now: number) => {
+      if (document.hidden) {
+        rafId = 0;
+        return;
+      }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = lighting === 'moonlight' ? '#C8B7B1' : '#E3D1AD';
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.y < -10) p.y = canvas.height + 10;
-        if (p.x < -10) p.x = canvas.width + 10;
-        if (p.x > canvas.width + 10) p.x = -10;
-        ctx.globalAlpha = p.alpha;
+      const t = now * 0.0015;
+
+      for (const f of fireflies) {
+        // Gentle attraction toward pointer within 180px radius
+        const dx = pointer.x - f.x;
+        const dy = pointer.y - f.y;
+        const distSq = dx * dx + dy * dy;
+        if (distSq < 32400 && distSq > 16) {
+          f.x += dx * 0.0035;
+          f.y += dy * 0.0035;
+        }
+
+        f.x += f.vx + Math.sin(t + f.phase) * 0.12;
+        f.y += f.vy;
+        if (f.y < -16) f.y = canvas.height + 16;
+        if (f.x < -16) f.x = canvas.width + 16;
+        if (f.x > canvas.width + 16) f.x = -16;
+
+        const pulse = 0.65 + 0.35 * Math.sin(t * 1.4 + f.phase);
+        const radius = f.r * 3.2;
+        const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, radius);
+        grad.addColorStop(0, coreColor);
+        grad.addColorStop(1, glowColor);
+
+        ctx.globalAlpha = f.baseAlpha * pulse;
+        ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.arc(f.x, f.y, radius, 0, Math.PI * 2);
         ctx.fill();
       }
       rafId = window.requestAnimationFrame(tick);
     };
+
+    const onVisibility = () => {
+      if (!document.hidden && !rafId) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
     rafId = window.requestAnimationFrame(tick);
 
     return () => {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', onPointer);
+      document.removeEventListener('visibilitychange', onVisibility);
     };
   }, [isMobile, lighting, prefersReducedMotion]);
 

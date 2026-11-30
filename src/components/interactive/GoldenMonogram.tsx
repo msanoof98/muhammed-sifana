@@ -63,7 +63,8 @@ export function GoldenMonogram({ onActivate, prefersReducedMotion }: GoldenMonog
       onClick={handleClick}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      aria-label="Explore the invitation"
+      aria-label="Jump to family invitation"
+      title="View invitation"
       className="group relative inline-flex cursor-pointer items-center justify-center rounded-full p-2 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#B58B51]"
       style={{
         transform: 'perspective(600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))',
