@@ -23,7 +23,7 @@ export const INVITATION = {
   hosts: 'Mr. M Noor Mohammed & Mrs. Ousha V.U (Late)',
   hostsAddress: 'Bismi Manzil, Chullimada, Kanjikode, Palakkad',
   invitationLine:
-    'Together with our families, we joyfully invite you to celebrate the wedding reception of Muhammed Sanoof N and Sifana M.',
+    'Together with our families, we joyfully invite you to grace the auspicious occasion of the Wedding Reception of our son.',
   groom: 'Muhammed Sanoof N',
   groomLineage:
     'Grand S/o. Moosa Rawuther (Late) & Aleema Hajjumma (Late), Ussainar Haji Vattaparakkal (Late) & Aleema Kottassery',

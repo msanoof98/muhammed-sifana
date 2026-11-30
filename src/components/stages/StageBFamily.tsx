@@ -11,8 +11,8 @@ interface StageBFamilyProps {
 }
 
 /**
- * Stage B — Family Invitation
- * Presents parents, Bismi Manzil address, the complete invitation sentence (once),
+ * Stage 02 — Family Invitation
+ * Exact 8-item sequence: parents, Bismi Manzil address, single invitation sentence,
  * groom & lineage, ampersand, and bride & lineage.
  */
 export function StageBFamily({ prefersReducedMotion }: StageBFamilyProps) {
@@ -36,12 +36,25 @@ export function StageBFamily({ prefersReducedMotion }: StageBFamilyProps) {
           once: true,
         },
       });
+
+      gsap.from('.stage-b-divider', {
+        scaleX: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 74%',
+          once: true,
+        },
+      });
     },
     { scope: sectionRef, dependencies: [prefersReducedMotion] },
   );
 
   return (
     <section
+      id="stage-invitation"
       ref={sectionRef}
       aria-label="Family Invitation"
       className="relative z-10 flex min-h-[100dvh] w-full flex-col items-center justify-center px-6 py-24 text-center sm:px-10 sm:py-28"
@@ -59,16 +72,22 @@ export function StageBFamily({ prefersReducedMotion }: StageBFamilyProps) {
       <div className="relative z-10 mx-auto flex max-w-[740px] flex-col items-center">
         {/* 1 & 2. Parents & Address */}
         <div className="stage-b-reveal flex flex-col items-center">
-          <p className="font-editorial text-[1.24rem] leading-[1.45] font-medium text-[#E3D1AD] sm:text-[1.4rem]">
+          <p className="font-editorial text-[1.24rem] leading-[1.45] font-medium text-[#E3D1AD] sm:text-[1.42rem]">
             {INVITATION.hosts}
           </p>
-          <p className="font-editorial mt-1 text-[1.04rem] leading-[1.55] font-normal text-[#C8B7B1] sm:text-[1.14rem]">
+          <p className="font-editorial mt-1.5 text-[1.04rem] leading-[1.55] font-normal text-[#C8B7B1] sm:text-[1.14rem]">
             {INVITATION.hostsAddress}
           </p>
         </div>
 
+        {/* Self-drawing Gold Hairline */}
+        <div
+          aria-hidden="true"
+          className="stage-b-divider my-6 h-px w-16 origin-center bg-gradient-to-r from-transparent via-[#B58B51]/75 to-transparent"
+        />
+
         {/* 3. Complete Invitation Sentence (displayed once) */}
-        <p className="stage-b-reveal font-editorial mt-7 max-w-[44ch] text-[1.14rem] leading-[1.65] font-normal text-[#E3D1AD]/95 sm:text-[1.25rem]">
+        <p className="stage-b-reveal font-editorial max-w-[44ch] text-[1.15rem] leading-[1.68] font-normal text-[#E3D1AD]/95 sm:text-[1.28rem]">
           {INVITATION.invitationLine}
         </p>
 
@@ -99,12 +118,6 @@ export function StageBFamily({ prefersReducedMotion }: StageBFamilyProps) {
             {INVITATION.brideLineage}
           </p>
         </div>
-
-        {/* Quranic Verse */}
-        <p className="stage-b-reveal font-editorial mt-10 text-[1.06rem] leading-[1.6] font-normal italic text-[#E3D1AD]/90 sm:text-[1.16rem]">
-          {INVITATION.quranVerse}{' '}
-          <span className="not-italic text-[#C8B7B1]">— {INVITATION.quranRef}</span>
-        </p>
       </div>
     </section>
   );

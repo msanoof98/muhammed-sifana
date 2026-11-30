@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import { CalendarPlus, ChevronDown, Download, MapPin } from 'lucide-react';
 import { INVITATION } from '../../constants/tokens';
+import { downloadIcsFile, getGoogleCalendarUrl } from '../../utils/calendar';
 import { computeCountdown } from '../../utils/countdown';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -12,11 +14,13 @@ interface StageCDetailsProps {
 }
 
 /**
- * Stage C — Reception Details
- * Date, time, venue, address, and restrained hairline countdown.
+ * Stage 03 — Reception
+ * Date, time, Hijri date, hairline countdown, venue & address,
+ * and an expandable interactive venue & calendar utility panel.
  */
 export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const [venuePanelOpen, setVenuePanelOpen] = useState(false);
   const [countdown, setCountdown] = useState(() =>
     computeCountdown(INVITATION.eventStartIso, INVITATION.eventEndIso),
   );
@@ -61,7 +65,7 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
     <section
       ref={sectionRef}
       aria-label="Reception Details"
-      className="relative z-10 flex min-h-[88dvh] w-full flex-col items-center justify-center px-6 py-24 text-center sm:px-10 sm:py-28"
+      className="relative z-10 flex min-h-[92dvh] w-full flex-col items-center justify-center px-6 py-24 text-center sm:px-10 sm:py-28"
     >
       <div
         aria-hidden="true"
@@ -75,7 +79,7 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
       <div className="relative z-10 mx-auto w-full max-w-[680px]">
         <div className="stage-c-reveal">
           <p className="font-ui text-[0.72rem] font-medium tracking-[0.28em] text-[#B58B51] uppercase">
-            Reception Details
+            Reception
           </p>
 
           <h2 className="font-editorial mt-5 text-[clamp(1.9rem,4.8vw,3.1rem)] leading-tight font-medium text-[#E3D1AD]">
@@ -130,6 +134,63 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
           <p className="font-editorial mt-1.5 text-[1.08rem] font-normal text-[#C8B7B1] sm:text-[1.18rem]">
             {INVITATION.venueAddress}
           </p>
+
+          {/* Interactive Venue & Calendar Panel Toggle */}
+          <div className="mt-7 flex flex-col items-center">
+            <button
+              type="button"
+              onClick={() => setVenuePanelOpen((prev) => !prev)}
+              aria-expanded={venuePanelOpen}
+              className="editorial-action inline-flex min-h-[44px] cursor-pointer items-center gap-2 px-4 py-2 font-ui text-[0.72rem] font-medium tracking-[0.22em] text-[#E3D1AD] uppercase hover:text-[#B58B51]"
+            >
+              <span>{venuePanelOpen ? 'Hide Directions & Calendar' : 'Directions & Calendar'}</span>
+              <ChevronDown
+                size={14}
+                className={`text-[#B58B51] transition-transform duration-300 ${
+                  venuePanelOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            {venuePanelOpen && (
+              <div className="mt-4 w-full max-w-[520px] rounded-2xl border border-[#B58B51]/30 bg-[#10182B]/78 p-5 backdrop-blur-md">
+                <p className="font-editorial text-[0.98rem] leading-relaxed text-[#C8B7B1]">
+                  Located at Mercy College Junction, Nurani, Palakkad — easily accessible from Palakkad Junction and NH-544.
+                </p>
+
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href={INVITATION.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#B58B51]/55 bg-[#B58B51]/15 px-4 py-2 font-ui text-[0.7rem] font-medium tracking-[0.16em] text-[#E3D1AD] uppercase transition-colors hover:border-[#B58B51] hover:bg-[#B58B51]/25"
+                  >
+                    <MapPin size={14} className="text-[#B58B51]" />
+                    <span>Get Directions</span>
+                  </a>
+
+                  <a
+                    href={getGoogleCalendarUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#B58B51]/35 bg-[#26344A]/50 px-4 py-2 font-ui text-[0.7rem] font-medium tracking-[0.16em] text-[#E3D1AD] uppercase transition-colors hover:border-[#B58B51]/75 hover:bg-[#26344A]/80"
+                  >
+                    <CalendarPlus size={14} className="text-[#B58B51]" />
+                    <span>Google Calendar</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={downloadIcsFile}
+                    className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-[#B58B51]/35 bg-[#26344A]/50 px-4 py-2 font-ui text-[0.7rem] font-medium tracking-[0.16em] text-[#E3D1AD] uppercase transition-colors hover:border-[#B58B51]/75 hover:bg-[#26344A]/80"
+                  >
+                    <Download size={14} className="text-[#B58B51]" />
+                    <span>Add .ICS</span>
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>
