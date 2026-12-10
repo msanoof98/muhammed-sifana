@@ -57,7 +57,7 @@ export function StageBFamily({ prefersReducedMotion }: StageBFamilyProps) {
       id="stage-invitation"
       ref={sectionRef}
       aria-label="Family Invitation"
-      className="relative z-10 flex min-h-[100dvh] w-full flex-col items-center justify-center px-6 py-24 text-center sm:px-10 sm:py-28"
+      className="relative z-10 flex w-full flex-col items-center justify-center px-6 py-14 text-center sm:px-10 sm:py-20"
     >
       {/* Subtle Centered Reading Backing — seamless edge-free fade */}
       <div

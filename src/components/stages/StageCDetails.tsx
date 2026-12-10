@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { CalendarPlus, ChevronDown, Download, MapPin } from 'lucide-react';
+import { CalendarPlus, Download, MapPin } from 'lucide-react';
 import { INVITATION } from '../../constants/tokens';
 import { downloadIcsFile, getGoogleCalendarUrl } from '../../utils/calendar';
 import { computeCountdown } from '../../utils/countdown';
@@ -16,11 +16,10 @@ interface StageCDetailsProps {
 /**
  * Stage 03 — Reception
  * Date, time, Hijri date, hairline countdown, venue & address,
- * and an expandable interactive venue & calendar utility panel.
+ * and direct editorial actions for directions and calendar.
  */
 export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const [venuePanelOpen, setVenuePanelOpen] = useState(false);
   const [countdown, setCountdown] = useState(() =>
     computeCountdown(INVITATION.eventStartIso, INVITATION.eventEndIso),
   );
@@ -65,7 +64,7 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
     <section
       ref={sectionRef}
       aria-label="Reception Details"
-      className="relative z-10 flex min-h-[92dvh] w-full flex-col items-center justify-center px-6 py-24 text-center sm:px-10 sm:py-28"
+      className="relative z-10 flex w-full flex-col items-center justify-center px-6 py-14 text-center sm:px-10 sm:py-20"
     >
       <div
         aria-hidden="true"
@@ -82,7 +81,7 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
             Reception
           </p>
 
-          <h2 className="font-editorial mt-5 text-[clamp(1.9rem,4.8vw,3.1rem)] leading-tight font-medium text-[#E3D1AD]">
+          <h2 className="font-editorial mt-4 text-[clamp(1.9rem,4.8vw,3.1rem)] leading-tight font-medium text-[#E3D1AD]">
             {INVITATION.dateDisplay}
           </h2>
           <p className="font-editorial mt-2 text-[1.18rem] font-normal text-[#C8B7B1] tabular-nums sm:text-[1.3rem]">
@@ -94,7 +93,7 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
         </div>
 
         {/* Hairline Typographic Countdown */}
-        <div className="stage-c-reveal mt-10">
+        <div className="stage-c-reveal mt-8">
           {countdown.phase === 'upcoming' ? (
             <div
               role="timer"
@@ -123,73 +122,47 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
           )}
         </div>
 
-        {/* Venue & Address */}
-        <div className="stage-c-reveal mt-11">
+        {/* Venue & Address + Direct Editorial Actions */}
+        <div className="stage-c-reveal mt-9">
           <p className="font-ui text-[0.7rem] font-medium tracking-[0.26em] text-[#B58B51] uppercase">
             Venue
           </p>
-          <h3 className="font-editorial mt-2.5 text-[clamp(1.65rem,4.2vw,2.35rem)] leading-snug font-medium text-[#E3D1AD]">
+          <h3 className="font-editorial mt-2 text-[clamp(1.65rem,4.2vw,2.35rem)] leading-snug font-medium text-[#E3D1AD]">
             {INVITATION.venueName}
           </h3>
           <p className="font-editorial mt-1.5 text-[1.08rem] font-normal text-[#C8B7B1] sm:text-[1.18rem]">
             {INVITATION.venueAddress}
           </p>
 
-          {/* Interactive Venue & Calendar Panel Toggle */}
-          <div className="mt-7 flex flex-col items-center">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={INVITATION.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#B58B51]/55 bg-[#B58B51]/15 px-4 py-2 font-ui text-[0.7rem] font-medium tracking-[0.16em] text-[#E3D1AD] uppercase transition-colors hover:border-[#B58B51] hover:bg-[#B58B51]/25 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#B58B51]"
+            >
+              <MapPin size={14} className="text-[#B58B51]" />
+              <span>Get Directions</span>
+            </a>
+
+            <a
+              href={getGoogleCalendarUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#B58B51]/35 bg-[#26344A]/50 px-4 py-2 font-ui text-[0.7rem] font-medium tracking-[0.16em] text-[#E3D1AD] uppercase transition-colors hover:border-[#B58B51]/75 hover:bg-[#26344A]/80 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#B58B51]"
+            >
+              <CalendarPlus size={14} className="text-[#B58B51]" />
+              <span>Google Calendar</span>
+            </a>
+
             <button
               type="button"
-              onClick={() => setVenuePanelOpen((prev) => !prev)}
-              aria-expanded={venuePanelOpen}
-              className="editorial-action inline-flex min-h-[44px] cursor-pointer items-center gap-2 px-4 py-2 font-ui text-[0.72rem] font-medium tracking-[0.22em] text-[#E3D1AD] uppercase hover:text-[#B58B51]"
+              onClick={downloadIcsFile}
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[#B58B51]/35 bg-[#26344A]/50 px-4 py-2 font-ui text-[0.7rem] font-medium tracking-[0.16em] text-[#E3D1AD] uppercase transition-colors hover:border-[#B58B51]/75 hover:bg-[#26344A]/80 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#B58B51]"
             >
-              <span>{venuePanelOpen ? 'Hide Directions & Calendar' : 'Directions & Calendar'}</span>
-              <ChevronDown
-                size={14}
-                className={`text-[#B58B51] transition-transform duration-300 ${
-                  venuePanelOpen ? 'rotate-180' : ''
-                }`}
-              />
+              <Download size={14} className="text-[#B58B51]" />
+              <span>Apple / Outlook</span>
             </button>
-
-            {venuePanelOpen && (
-              <div className="mt-4 w-full max-w-[520px] rounded-2xl border border-[#B58B51]/30 bg-[#10182B]/78 p-5 backdrop-blur-md">
-                <p className="font-editorial text-[0.98rem] leading-relaxed text-[#C8B7B1]">
-                  Located at Mercy College Junction, Nurani, Palakkad — easily accessible from Palakkad Junction and NH-544.
-                </p>
-
-                <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-                  <a
-                    href={INVITATION.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#B58B51]/55 bg-[#B58B51]/15 px-4 py-2 font-ui text-[0.7rem] font-medium tracking-[0.16em] text-[#E3D1AD] uppercase transition-colors hover:border-[#B58B51] hover:bg-[#B58B51]/25 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#B58B51]"
-                  >
-                    <MapPin size={14} className="text-[#B58B51]" />
-                    <span>Get Directions</span>
-                  </a>
-
-                  <a
-                    href={getGoogleCalendarUrl()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#B58B51]/35 bg-[#26344A]/50 px-4 py-2 font-ui text-[0.7rem] font-medium tracking-[0.16em] text-[#E3D1AD] uppercase transition-colors hover:border-[#B58B51]/75 hover:bg-[#26344A]/80 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#B58B51]"
-                  >
-                    <CalendarPlus size={14} className="text-[#B58B51]" />
-                    <span>Google Calendar</span>
-                  </a>
-
-                  <button
-                    type="button"
-                    onClick={downloadIcsFile}
-                    className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[#B58B51]/35 bg-[#26344A]/50 px-4 py-2 font-ui text-[0.7rem] font-medium tracking-[0.16em] text-[#E3D1AD] uppercase transition-colors hover:border-[#B58B51]/75 hover:bg-[#26344A]/80 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#B58B51]"
-                  >
-                    <Download size={14} className="text-[#B58B51]" />
-                    <span>Apple / Outlook</span>
-                  </button>
-                </div>
-              </div>
-            )}
           </div>
         </div>
       </div>

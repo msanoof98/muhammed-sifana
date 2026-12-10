@@ -56,7 +56,7 @@ export function StageDClosing({ prefersReducedMotion }: StageDClosingProps) {
     <section
       ref={sectionRef}
       aria-label="Closing Blessing"
-      className="relative z-10 flex min-h-[74dvh] w-full flex-col items-center justify-center px-6 pb-28 pt-20 text-center sm:px-10 sm:pb-32"
+      className="relative z-10 flex w-full flex-col items-center justify-center px-6 pb-24 pt-12 text-center sm:px-10 sm:pb-28 sm:pt-16"
     >
       <div
         aria-hidden="true"
