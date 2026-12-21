@@ -14,9 +14,9 @@ interface StageCDetailsProps {
 }
 
 /**
- * Stage 03 — Reception
- * Date, time, Hijri date, hairline countdown, venue & address,
- * and direct editorial actions for directions and calendar.
+ * Chapter 3 — Countdown, Venue & Actions
+ * Floats over the chandelier hall scene with a soft reading veil and
+ * crisp direct action buttons for directions and calendar exports.
  */
 export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -36,13 +36,12 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
       if (prefersReducedMotion) return;
 
       gsap.from('.stage-c-reveal', {
-        y: 16,
+        y: 12,
         opacity: 0,
-        filter: 'blur(4px)',
-        duration: 0.95,
-        stagger: 0.12,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity,filter',
+        duration: 0.9,
+        stagger: 0.1,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top 78%',
@@ -63,21 +62,26 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
   return (
     <section
       ref={sectionRef}
+      data-chapter="2"
       aria-label="Reception Details"
-      className="relative z-10 flex w-full flex-col items-center justify-center px-6 py-14 text-center sm:px-10 sm:py-20"
+      className="relative z-10 flex w-full flex-col items-center justify-center px-5 py-16 text-center sm:px-10 sm:py-24"
     >
+      {/* Soft Radial Reading Veil over Chandelier Hall */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 85% 65% at 50% 50%, rgba(16,24,43,0.68) 0%, rgba(16,24,43,0.34) 52%, rgba(16,24,43,0) 82%)',
+            'radial-gradient(ellipse at center, rgba(6, 10, 16, 0.72) 0%, rgba(6, 10, 16, 0.35) 55%, transparent 85%)',
         }}
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[680px]">
+      <div
+        className="relative z-10 mx-auto w-full max-w-[680px]"
+        style={{ textShadow: '0 2px 14px rgba(6, 10, 16, 0.85)' }}
+      >
         <div className="stage-c-reveal">
-          <p className="font-ui text-[0.72rem] font-medium tracking-[0.28em] text-[#B58B51] uppercase">
+          <p className="font-ui text-[0.72rem] font-medium tracking-[0.28em] text-[#C8A45D] uppercase">
             Reception
           </p>
 
@@ -87,18 +91,18 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
           <p className="font-editorial mt-2 text-[1.18rem] font-normal text-[#C8B7B1] tabular-nums sm:text-[1.3rem]">
             {INVITATION.timeDisplay}
           </p>
-          <p className="font-ui mt-2 text-[0.72rem] tracking-[0.2em] text-[#B58B51]/90 uppercase">
+          <p className="font-ui mt-2 text-[0.72rem] tracking-[0.2em] text-[#C8A45D]/90 uppercase">
             {INVITATION.hijriDate}
           </p>
         </div>
 
         {/* Hairline Typographic Countdown */}
-        <div className="stage-c-reveal mt-8">
+        <div className="stage-c-reveal mt-9">
           {countdown.phase === 'upcoming' ? (
             <div
               role="timer"
               aria-live="off"
-              className="mx-auto grid max-w-[460px] grid-cols-4 divide-x divide-[#B58B51]/30 border-y border-[#B58B51]/30 py-5"
+              className="mx-auto grid max-w-[460px] grid-cols-4 divide-x divide-[#C8A45D]/30 border-y border-[#C8A45D]/30 py-5"
             >
               {countdownUnits.map((unit) => (
                 <div key={unit.label} className="flex flex-col items-center px-2">
@@ -112,7 +116,7 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
               ))}
             </div>
           ) : (
-            <div className="mx-auto border-y border-[#B58B51]/30 py-5">
+            <div className="mx-auto border-y border-[#C8A45D]/30 py-5">
               <p className="font-editorial text-[1.45rem] text-[#E3D1AD]">
                 {countdown.phase === 'live'
                   ? 'Our celebration is underway today'
@@ -123,8 +127,8 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
         </div>
 
         {/* Venue & Address + Direct Editorial Actions */}
-        <div className="stage-c-reveal mt-9">
-          <p className="font-ui text-[0.7rem] font-medium tracking-[0.26em] text-[#B58B51] uppercase">
+        <div className="stage-c-reveal mt-10">
+          <p className="font-ui text-[0.7rem] font-medium tracking-[0.26em] text-[#C8A45D] uppercase">
             Venue
           </p>
           <h3 className="font-editorial mt-2 text-[clamp(1.65rem,4.2vw,2.35rem)] leading-snug font-medium text-[#E3D1AD]">
@@ -134,14 +138,17 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
             {INVITATION.venueAddress}
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <div
+            className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center"
+            style={{ textShadow: 'none' }}
+          >
             <a
               href={INVITATION.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#B58B51]/55 bg-[#B58B51]/15 px-4 py-2 font-ui text-[0.7rem] font-medium tracking-[0.16em] text-[#E3D1AD] uppercase transition-colors hover:border-[#B58B51] hover:bg-[#B58B51]/25 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#B58B51]"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-[#C8A45D]/60 bg-[#C8A45D]/18 px-5 py-2.5 font-ui text-[0.7rem] font-medium tracking-[0.16em] text-[#E3D1AD] uppercase transition-colors hover:border-[#C8A45D] hover:bg-[#C8A45D]/28 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#C8A45D] sm:w-auto"
             >
-              <MapPin size={14} className="text-[#B58B51]" />
+              <MapPin size={14} className="text-[#C8A45D]" />
               <span>Get Directions</span>
             </a>
 
@@ -149,18 +156,18 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
               href={getGoogleCalendarUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#B58B51]/35 bg-[#26344A]/50 px-4 py-2 font-ui text-[0.7rem] font-medium tracking-[0.16em] text-[#E3D1AD] uppercase transition-colors hover:border-[#B58B51]/75 hover:bg-[#26344A]/80 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#B58B51]"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-[#C8A45D]/35 bg-[#0A0E16]/55 px-5 py-2.5 font-ui text-[0.7rem] font-medium tracking-[0.16em] text-[#E3D1AD] uppercase transition-colors hover:border-[#C8A45D]/75 hover:bg-[#0A0E16]/75 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#C8A45D] sm:w-auto"
             >
-              <CalendarPlus size={14} className="text-[#B58B51]" />
+              <CalendarPlus size={14} className="text-[#C8A45D]" />
               <span>Google Calendar</span>
             </a>
 
             <button
               type="button"
               onClick={downloadIcsFile}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[#B58B51]/35 bg-[#26344A]/50 px-4 py-2 font-ui text-[0.7rem] font-medium tracking-[0.16em] text-[#E3D1AD] uppercase transition-colors hover:border-[#B58B51]/75 hover:bg-[#26344A]/80 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#B58B51]"
+              className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#C8A45D]/35 bg-[#0A0E16]/55 px-5 py-2.5 font-ui text-[0.7rem] font-medium tracking-[0.16em] text-[#E3D1AD] uppercase transition-colors hover:border-[#C8A45D]/75 hover:bg-[#0A0E16]/75 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#C8A45D] sm:w-auto"
             >
-              <Download size={14} className="text-[#B58B51]" />
+              <Download size={14} className="text-[#C8A45D]" />
               <span>Apple / Outlook</span>
             </button>
           </div>
