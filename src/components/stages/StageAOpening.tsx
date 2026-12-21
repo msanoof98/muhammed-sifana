@@ -31,9 +31,9 @@ export function StageAOpening({
       if (prefersReducedMotion) return;
 
       gsap.from('.stage-a-reveal', {
-        y: 12,
+        y: 16,
         opacity: 0,
-        duration: 0.95,
+        duration: 0.9,
         stagger: 0.12,
         delay: 0.15,
         ease: 'power2.out',

@@ -36,7 +36,7 @@ export function StageCDetails({ prefersReducedMotion }: StageCDetailsProps) {
       if (prefersReducedMotion) return;
 
       gsap.from('.stage-c-reveal', {
-        y: 12,
+        y: 16,
         opacity: 0,
         duration: 0.9,
         stagger: 0.1,

@@ -32,11 +32,10 @@ function getInitialLighting(): LightingMode {
 
 export function App() {
   const prefersReducedMotion = useReducedMotion();
-  const [videoPlaying, setVideoPlaying] = useState(true);
+  const [videoPlaying] = useState(true);
   const [activeChapter, setActiveChapter] = useState<ChapterIndex>(0);
-  const [lighting, setLighting] = useState<LightingMode>(getInitialLighting);
+  const [lighting] = useState<LightingMode>(getInitialLighting);
   const [audioPlaying, setAudioPlaying] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
 
   useLenisScroll(true, prefersReducedMotion);
 
@@ -74,28 +73,9 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
-    document.addEventListener('fullscreenchange', onFsChange);
     return () => {
-      document.removeEventListener('fullscreenchange', onFsChange);
       ambientAudio.dispose();
     };
-  }, []);
-
-  const handleToggleVideo = useCallback(() => {
-    setVideoPlaying((prev) => !prev);
-  }, []);
-
-  const handleCycleLighting = useCallback(() => {
-    setLighting((prev) => {
-      const next = LIGHTING_ORDER[(LIGHTING_ORDER.indexOf(prev) + 1) % LIGHTING_ORDER.length];
-      try {
-        window.sessionStorage.setItem(LIGHTING_STORAGE_KEY, next);
-      } catch {
-        // Ignore storage errors
-      }
-      return next;
-    });
   }, []);
 
   const handleToggleAudio = useCallback(() => {
@@ -114,16 +94,8 @@ export function App() {
     scrollToSection('stage-invitation', prefersReducedMotion);
   }, [audioPlaying, prefersReducedMotion]);
 
-  const handleToggleFullscreen = useCallback(() => {
-    if (!document.fullscreenElement) {
-      void document.documentElement.requestFullscreen?.().catch(() => {});
-    } else {
-      void document.exitFullscreen?.().catch(() => {});
-    }
-  }, []);
-
   return (
-    <main className="relative min-h-screen w-full bg-[#0A0E16] text-[#E3D1AD]">
+    <main className="relative min-h-screen w-full bg-[#06090F] text-[#E3D1AD]">
       {/* Fixed 1.5px Antique-Gold Scroll-Progress Hairline */}
       <ScrollProgressBar />
 
@@ -152,16 +124,10 @@ export function App() {
       <StageCDetails prefersReducedMotion={prefersReducedMotion} />
       <StageDClosing prefersReducedMotion={prefersReducedMotion} />
 
-      {/* Minimalist 4-Icon Cinematic Controls */}
+      {/* Single Understated Borderless Mute/Unmute Icon */}
       <CinematicControls
-        videoPlaying={videoPlaying}
-        onToggleVideo={handleToggleVideo}
-        lighting={lighting}
-        onCycleLighting={handleCycleLighting}
         audioPlaying={audioPlaying}
         onToggleAudio={handleToggleAudio}
-        isFullscreen={isFullscreen}
-        onToggleFullscreen={handleToggleFullscreen}
       />
     </main>
   );

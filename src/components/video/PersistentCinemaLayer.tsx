@@ -211,7 +211,7 @@ export function PersistentCinemaLayer({
   const chapterOrder: ChapterIndex[] = [0, 1, 2];
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#0A0E16]">
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#06090F]">
       <div
         ref={parallaxRef}
         className="relative h-full w-full transition-transform duration-300 ease-out will-change-transform"
@@ -235,7 +235,7 @@ export function PersistentCinemaLayer({
               preload="metadata"
               className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-out ${
                 isActive ? 'opacity-100' : 'opacity-0'
-              }`}
+              } ${!prefersReducedMotion ? 'cinema-drift' : ''}`}
               style={{
                 filter: 'sepia(0.08) saturate(1.06) brightness(0.95)',
               }}
@@ -276,11 +276,17 @@ export function PersistentCinemaLayer({
             'radial-gradient(ellipse at center, rgba(6, 10, 16, 0.72) 0%, rgba(6, 10, 16, 0.35) 55%, transparent 85%)',
         }}
       />
+      {/* Seamless 220px top & bottom edge melts into #06090F */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-x-0 top-0 h-[220px]"
         style={{
-          background:
-            'linear-gradient(180deg, rgba(6, 10, 16, 0.48) 0%, rgba(6, 10, 16, 0.14) 30%, rgba(6, 10, 16, 0.16) 70%, rgba(6, 10, 16, 0.56) 100%)',
+          background: 'linear-gradient(to bottom, #06090F 0%, transparent 100%)',
+        }}
+      />
+      <div
+        className="absolute inset-x-0 bottom-0 h-[220px]"
+        style={{
+          background: 'linear-gradient(to top, #06090F 0%, transparent 100%)',
         }}
       />
     </div>

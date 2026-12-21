@@ -63,9 +63,9 @@ export function GoldenMonogram({ onActivate, prefersReducedMotion }: GoldenMonog
       onClick={handleClick}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      aria-label="Tap to enter invitation and play ambient music"
-      title="Tap to Enter"
-      className="group relative inline-flex cursor-pointer flex-col items-center justify-center rounded-2xl px-3 py-2 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#C8A45D]"
+      aria-label="Muhammed Sanoof and Sifana monogram crest — jump to invitation"
+      title="View invitation"
+      className="group relative inline-flex cursor-pointer items-center justify-center rounded-full p-2 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#C8A45D]"
       style={{
         transform: 'perspective(600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))',
         transition: 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
@@ -130,10 +130,6 @@ export function GoldenMonogram({ onActivate, prefersReducedMotion }: GoldenMonog
           M·S
         </text>
       </svg>
-
-      <span className="relative z-10 mt-2 font-ui text-[0.62rem] font-medium tracking-[0.26em] text-[#E3D1AD]/90 uppercase transition-colors duration-300 group-hover:text-[#C8A45D]">
-        Tap to Enter
-      </span>
 
       {/* Delicate Particle Dispersion on Activation */}
       {particles.map((p) => (

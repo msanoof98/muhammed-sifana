@@ -146,9 +146,24 @@
   transform: translateY(1px);
 }
 
+@keyframes cinemaDrift {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.cinema-drift {
+  animation: cinemaDrift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .scroll-hairline,
-  .petal-drift {
+  .petal-drift,
+  .cinema-drift {
     animation: none;
   }
   .editorial-action,

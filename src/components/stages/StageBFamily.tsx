@@ -23,7 +23,7 @@ export function StageBFamily({ prefersReducedMotion }: StageBFamilyProps) {
       if (prefersReducedMotion) return;
 
       gsap.from('.stage-b-reveal', {
-        y: 12,
+        y: 16,
         opacity: 0,
         duration: 0.9,
         stagger: 0.1,

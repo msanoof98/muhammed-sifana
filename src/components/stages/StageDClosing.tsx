@@ -22,7 +22,7 @@ export function StageDClosing({ prefersReducedMotion }: StageDClosingProps) {
       if (prefersReducedMotion) return;
 
       gsap.from('.stage-d-reveal', {
-        y: 12,
+        y: 16,
         opacity: 0,
         duration: 0.9,
         stagger: 0.1,
