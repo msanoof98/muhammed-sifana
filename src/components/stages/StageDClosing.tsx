@@ -55,7 +55,7 @@ export function StageDClosing({ prefersReducedMotion }: StageDClosingProps) {
       ref={sectionRef}
       data-chapter="2"
       aria-label="Closing Blessing"
-      className="relative z-10 flex w-full flex-col items-center justify-center px-6 pb-24 pt-10 text-center sm:px-10 sm:pb-28 sm:pt-14"
+      className="relative z-10 flex w-full flex-col items-center justify-center px-6 pb-28 pt-10 text-center sm:px-10 sm:pb-36 sm:pt-14"
     >
       <div
         aria-hidden="true"
@@ -77,14 +77,6 @@ export function StageDClosing({ prefersReducedMotion }: StageDClosingProps) {
 
         <p className="stage-d-reveal font-editorial max-w-[40ch] text-[1.12rem] leading-[1.68] text-[#E3D1AD]/90 sm:text-[1.22rem]">
           {INVITATION.closingMessage}
-        </p>
-
-        <p className="stage-d-reveal font-editorial mt-7 text-[clamp(1.55rem,3.8vw,2.35rem)] font-medium tracking-[0.02em] text-[#E3D1AD]">
-          {INVITATION.groom} <span className="text-champagne-foil italic">&amp;</span> {INVITATION.bride}
-        </p>
-
-        <p className="stage-d-reveal font-ui mt-3 text-[0.68rem] tracking-[0.22em] text-[#E3D1AD]/85 uppercase">
-          Palakkad · {INVITATION.dateDisplay}
         </p>
       </div>
     </section>
