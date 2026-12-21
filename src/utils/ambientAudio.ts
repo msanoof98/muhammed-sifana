@@ -34,7 +34,7 @@ class AmbientSoundscape {
       void this.audio.play().catch(() => {});
 
       const stepMs = 50;
-      const steps = 7; // ~0.35s crisp fade-in so music is audible immediately
+      const steps = 10; // ~0.5s gentle fade-in right as audio is enabled
       let count = 0;
       this.fadeTimer = window.setInterval(() => {
         if (!this.audio) {

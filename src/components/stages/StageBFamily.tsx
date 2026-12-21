@@ -59,26 +59,35 @@ export function StageBFamily({ prefersReducedMotion }: StageBFamilyProps) {
       aria-label="Family Invitation & Quranic Verse"
       className="relative z-10 flex w-full flex-col items-center justify-center px-5 py-16 text-center sm:px-10 sm:py-24"
     >
-      {/* Focused Center Reading Veil */}
+      {/* Feathered Radial Dark Scrim behind Family Invitation */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(6, 10, 16, 0.72) 0%, rgba(6, 10, 16, 0.35) 55%, transparent 85%)',
+            'radial-gradient(ellipse at center, rgba(6, 9, 15, 0.72) 0%, rgba(6, 9, 15, 0.35) 58%, transparent 85%)',
         }}
       />
 
-      {/* Razor-thin Antique-Gold Hairline Framed Card */}
+      {/* Organic Soft-Edged Family Invitation Container */}
       <div
-        className="relative z-10 mx-auto flex w-full max-w-[740px] flex-col items-center rounded-sm px-6 py-12 sm:px-12 sm:py-16"
+        className="relative z-10 mx-auto flex w-full max-w-[740px] flex-col items-center rounded-2xl px-6 py-12 sm:px-12 sm:py-16"
         style={{
-          border: '1px solid rgba(200, 164, 93, 0.25)',
-          background:
-            'radial-gradient(ellipse at center, rgba(6, 10, 16, 0.56) 0%, rgba(6, 10, 16, 0.28) 100%)',
           textShadow: '0 2px 14px rgba(6, 10, 16, 0.85)',
         }}
       >
+        {/* Vertically-Masked Soft Antique-Gold Hairline Border */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-2xl"
+          style={{
+            border: '1px solid rgba(200, 164, 93, 0.18)',
+            maskImage:
+              'linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)',
+            WebkitMaskImage:
+              'linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)',
+          }}
+        />
         {/* 1 & 2. Parents & Address */}
         <div className="stage-b-reveal flex flex-col items-center">
           <p className="font-editorial text-[1.24rem] leading-[1.45] font-medium text-[#E3D1AD] sm:text-[1.44rem]">
