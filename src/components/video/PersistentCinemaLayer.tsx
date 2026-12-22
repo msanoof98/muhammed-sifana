@@ -238,6 +238,8 @@ export function PersistentCinemaLayer({
               } ${!prefersReducedMotion ? 'cinema-drift' : ''}`}
               style={{
                 filter: 'sepia(0.08) saturate(1.06) brightness(0.95)',
+                transform: 'scale(1.1)',
+                transformOrigin: 'center center',
               }}
             />
           );
