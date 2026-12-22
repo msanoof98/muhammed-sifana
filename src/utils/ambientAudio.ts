@@ -7,7 +7,7 @@ class AmbientSoundscape {
   private audio: HTMLAudioElement | null = null;
   private fadeTimer: number | null = null;
   private active = false;
-  private readonly targetVolume = 0.28;
+  private readonly targetVolume = 0.85;
 
   private clearFade(): void {
     if (this.fadeTimer !== null) {
