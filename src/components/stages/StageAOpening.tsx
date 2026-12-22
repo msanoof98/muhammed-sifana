@@ -126,6 +126,16 @@ export function StageAOpening({
           />
         </svg>
 
+        <svg className="absolute bottom-0 right-0 h-12 w-12 text-[#C8A45D]/35 sm:h-16 sm:w-16" viewBox="0 0 64 64" fill="none">
+          <path
+            d="M62 20V54C62 58.42 58.42 62 54 62H20"
+            stroke="currentColor"
+            strokeWidth="0.9"
+            strokeDasharray="120"
+            className="filigree-stroke"
+          />
+        </svg>
+
         <svg
           className="absolute left-1/2 top-0 hidden h-8 w-56 -translate-x-1/2 text-[#C8A45D]/35 sm:block"
           viewBox="0 0 224 32"

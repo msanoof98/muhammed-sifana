@@ -20,11 +20,9 @@ export function CinematicControls({
       aria-label={audioPlaying ? 'Mute background music' : 'Play background music'}
       aria-pressed={audioPlaying}
       title={audioPlaying ? 'Mute music' : 'Play music'}
-      className="fixed bottom-5 right-5 z-40 inline-flex h-11 w-11 cursor-pointer items-center justify-center text-[#E3D1AD] opacity-65 transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#C8A45D]"
+      className="fixed bottom-7 right-7 z-40 inline-flex h-11 w-11 cursor-pointer items-center justify-center text-[#E3D1AD] opacity-65 transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#C8A45D] sm:bottom-10 sm:right-10"
       style={{
         filter: 'drop-shadow(0 2px 8px rgba(6, 9, 15, 0.85))',
-        bottom: 'max(1.25rem, env(safe-area-inset-bottom))',
-        right: 'max(1.25rem, env(safe-area-inset-right))',
       }}
     >
       {audioPlaying ? (
